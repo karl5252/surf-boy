@@ -1,6 +1,6 @@
 import Phaser from 'phaser'
 
-export default class HelloWorldScene extends Phaser.Scene {
+export default class GameScene extends Phaser.Scene {
     constructor() {
         super('hello-world')
         this.maxSpeed = 10;
@@ -8,21 +8,51 @@ export default class HelloWorldScene extends Phaser.Scene {
         this.speed = 0;
     }
 
-    preload() {
-        this.load.setPath('assets');
-        this.load.atlas('sprites', 'sprites/surfboy.png', 'sprites/surfboy.json');
-        this.load.image('wave', 'level/wave.png');
+    create() {
+        // add looped wave sprite above the water
+        this.wave = this.add.tileSprite(400, 355, 800, 100, 'wave').setOrigin(0.5, 0.5).setScrollFactor(0);
+        this.setupBackground();
+        this.setupWater();
+        this.setupClouds();
+        this.setupPlayer();
 
+        // TODO:
+        // add obstacles
+        // make obstacles zap to the left depedning on player speed
+        // add collisions -  harmful and beneficial
+        // add score
+        // add timer
+        // add winning condition (if any hehe)
+        // add game over condition
+        // add restart option
+        // add sound effects and background music
+
+        this.cursors = this.input.keyboard.createCursorKeys();
 
     }
 
-    create() {
-        // set bright blue background
-        this.cameras.main.setBackgroundColor(0x87ceeb);
-        // add a deep blue rectangle at the bottom representing water
-        this.add.rectangle(400, 650, 800, 600, 0x0691bd);
-        // add looped wave sprite above the water
-        this.wave = this.add.tileSprite(400, 355, 800, 100, 'wave').setOrigin(0.5, 0.5).setScrollFactor(0);
+    setupPlayer() {
+        const surfBoy = this.add.sprite(200, 500, 'sprites', 'SurfBoy_move0.png');
+        this.surfBoy = surfBoy;
+
+        // create surfBoy swimming animation
+        this.anims.create({
+            key: 'swim',
+            frames: this.anims.generateFrameNames('sprites', {
+                prefix: 'SurfBoy_move',
+                start: 0,
+                end: 1,
+                zeroPad: 0,
+                suffix: '.png'
+            }),
+            frameRate: 2,
+            repeat: -1
+        });
+
+        surfBoy.play('swim');
+    }
+
+    setupClouds() {
         // add clouds from the left to right using clusters of white circles
         for (let i = 0; i < 5; i++) {
             const cloudX = Phaser.Math.Between(0, 800);
@@ -47,7 +77,11 @@ export default class HelloWorldScene extends Phaser.Scene {
                 }
             });
         }
+    }
 
+    setupWater() {
+        // add a deep blue rectangle at the bottom representing water
+        this.add.rectangle(400, 650, 800, 600, 0x0691bd);
         // add on the water tiny specks of white to represent sunlight reflecting off the water
         for (let i = 0; i < 100; i++) {
             const speckX = Phaser.Math.Between(0, 800);
@@ -62,31 +96,11 @@ export default class HelloWorldScene extends Phaser.Scene {
                 delay: Phaser.Math.Between(0, 3000)
             });
         }
+    }
 
-
-
-        const surfBoy = this.add.sprite(200, 500, 'sprites', 'SurfBoy_move0.png');
-        // make surfboy react to arrows keys to move left and right
-        this.cursors = this.input.keyboard.createCursorKeys();
-        this.surfBoy = surfBoy;
-
-        // create surfBoy swimming animation
-        this.anims.create({
-            key: 'swim',
-            frames: this.anims.generateFrameNames('sprites', {
-                prefix: 'SurfBoy_move',
-                start: 0,
-                end: 1,
-                zeroPad: 0,
-                suffix: '.png'
-            }),
-            frameRate: 2,
-            repeat: -1
-        });
-
-        surfBoy.play('swim');
-
-
+    setupBackground() {
+        // set bright blue background
+        this.cameras.main.setBackgroundColor(0x87ceeb);
     }
 
     update() {

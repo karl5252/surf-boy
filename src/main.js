@@ -1,6 +1,8 @@
 import Phaser from 'phaser'
 
-import HelloWorldScene from './HelloWorldScene'
+import GameScene from './scenes/GameScene.js'
+import {Preloader} from "./scenes/Preloader.js";
+import {Boot} from "./scenes/Boot.js";
 
 const config = {
 	type: Phaser.AUTO,
@@ -18,7 +20,11 @@ const config = {
 			gravity: { y: 200 },
 		},
 	},
-	scene: [HelloWorldScene],
+    scene: [
+        Boot,
+        Preloader,
+        GameScene
+    ],
 }
 
 export default new Phaser.Game(config)

@@ -46,7 +46,7 @@ surf-boy/
 ├── node_modules/      ← Dependencies
 ├── public/            ← Static assets (images, music, sfx)
 ├── src/               ← Game code
-│   ├── HelloWorldScene.js  ← Example scene
+│   ├── GameScene.js  ← Example scene
 │   ├── main.js             ← Entry point
 ├── index.html         ← Main HTML file
 ├── package.json       ← Project metadata & scripts
