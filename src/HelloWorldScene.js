@@ -83,7 +83,7 @@ export default class HelloWorldScene extends Phaser.Scene {
 
         surfBoy.play('swim');
         // move surfBoy up and down slowly to simulate floating on water
-        this.tweens.add({
+        this.floatTween = this.tweens.add({
             targets: surfBoy,
             y: 520,
             duration: 2500,
@@ -104,14 +104,17 @@ export default class HelloWorldScene extends Phaser.Scene {
         }
         // Simple up/down movement
         if (this.cursors.up.isDown) {
+            this.floatTween.pause();
             this.surfBoy.y -= 5;
         }
         else if (this.cursors.down.isDown) {
+            this.floatTween.pause();
             this.surfBoy.y += 5;
         }
 
         // Keep player on screen
         this.surfBoy.x = Phaser.Math.Clamp(this.surfBoy.x, 50, 750);
+        this.surfBoy.y = Phaser.Math.Clamp(this.surfBoy.y, 320, 580);
     }
 
 }
