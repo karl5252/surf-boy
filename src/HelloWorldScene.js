@@ -3,6 +3,9 @@ import Phaser from 'phaser'
 export default class HelloWorldScene extends Phaser.Scene {
     constructor() {
         super('hello-world')
+        this.maxSpeed = 10;
+        this.minSpeed = 0;
+        this.speed = 0;
     }
 
     preload() {
@@ -19,7 +22,7 @@ export default class HelloWorldScene extends Phaser.Scene {
         // add a deep blue rectangle at the bottom representing water
         this.add.rectangle(400, 650, 800, 600, 0x0691bd);
         // add looped wave sprite above the water
-        this.add.tileSprite(400, 355, 800, 100, 'wave').setOrigin(0.5, 0.5).setScrollFactor(0);
+        this.wave = this.add.tileSprite(400, 355, 800, 100, 'wave').setOrigin(0.5, 0.5).setScrollFactor(0);
         // add clouds from the left to right using clusters of white circles
         for (let i = 0; i < 5; i++) {
             const cloudX = Phaser.Math.Between(0, 800);
@@ -62,7 +65,7 @@ export default class HelloWorldScene extends Phaser.Scene {
 
 
 
-        const surfBoy = this.add.sprite(400, 500, 'sprites', 'SurfBoy_move0.png');
+        const surfBoy = this.add.sprite(200, 500, 'sprites', 'SurfBoy_move0.png');
         // make surfboy react to arrows keys to move left and right
         this.cursors = this.input.keyboard.createCursorKeys();
         this.surfBoy = surfBoy;
@@ -82,38 +85,32 @@ export default class HelloWorldScene extends Phaser.Scene {
         });
 
         surfBoy.play('swim');
-        // move surfBoy up and down slowly to simulate floating on water
-        this.floatTween = this.tweens.add({
-            targets: surfBoy,
-            y: 520,
-            duration: 2500,
-            yoyo: true,
-            repeat: -1,
-            ease: 'Sine.easeInOut'
-        });
+
 
     }
 
     update() {
         // Simple left/right movement
-        if (this.cursors.left.isDown) {
-            this.surfBoy.x -= 5;
+        // Accelerate/decelerate
+        if (this.cursors.right.isDown) {
+            this.speed = Math.min(this.speed + 0.2, this.maxSpeed);
+            this.surfBoy.x += this.speed;
+        } else if (this.cursors.left.isDown) {
+            this.speed = Math.max(this.speed - 0.3, this.minSpeed);
+            this.surfBoy.x -= this.speed;
         }
-        else if (this.cursors.right.isDown) {
-            this.surfBoy.x += 5;
-        }
+        this.wave.tilePositionX += this.speed;
+
         // Simple up/down movement
         if (this.cursors.up.isDown) {
-            this.floatTween.pause();
             this.surfBoy.y -= 5;
         }
         else if (this.cursors.down.isDown) {
-            this.floatTween.pause();
             this.surfBoy.y += 5;
         }
 
         // Keep player on screen
-        this.surfBoy.x = Phaser.Math.Clamp(this.surfBoy.x, 50, 750);
+        this.surfBoy.x = Phaser.Math.Clamp(this.surfBoy.x, 50, 550);
         this.surfBoy.y = Phaser.Math.Clamp(this.surfBoy.y, 320, 580);
     }
 
