@@ -32,18 +32,45 @@ export default class GameScene extends Phaser.Scene {
     }
 
     setupClouds() {
-        // add clouds from the left to right using clusters of white circles
-        for (let i = 0; i < 5; i++) {
+        this.cloudSprites = [
+            {texture: 'sprites', frame: 'cloud0.png'},
+            {texture: 'sprites', frame: 'cloud1.png'}
+        ]
+
+        const cloudCount = 5;
+        for (let i = 0; i < cloudCount; i++) {
             const cloudX = Phaser.Math.Between(0, 800);
             const cloudY = Phaser.Math.Between(50, 200);
+            const pick = Phaser.Math.RND.pick(this.cloudSprites);
             const cloud = this.add.container(cloudX, cloudY);
-            for (let j = 0; j < Phaser.Math.Between(3, 6); j++) {
-                const circleX = Phaser.Math.Between(-30, 30);
-                const circleY = Phaser.Math.Between(-20, 20);
-                const circleRadius = Phaser.Math.Between(20, 40);
-                const circle = this.add.ellipse(circleX, circleY, circleRadius * 2, circleRadius * 2, 0xffffff);
-                cloud.add(circle);
+
+
+            let img;
+            if (pick.frame) {
+                if (this.textures.exists(pick.texture)) {
+                    img = this.add.sprite(0, 0, pick.texture, pick.frame);
+                }
+            } else {
+                if (this.textures.exists(pick.texture)) {
+                    img = this.add.image(0, 0, pick.texture);
+                }
             }
+
+            if (img) {
+                img.setScale(Phaser.Math.FloatBetween(0.6, 1.2));
+                img.setOrigin(0.5, 0.5);
+                cloud.add(img);
+            } else {
+                // fallback: proceduralna chmura z kółek
+                for (let j = 0; j < Phaser.Math.Between(3, 6); j++) {
+                    const circleX = Phaser.Math.Between(-30, 30);
+                    const circleY = Phaser.Math.Between(-20, 20);
+                    const circleRadius = Phaser.Math.Between(20, 40);
+                    const circle = this.add.ellipse(circleX, circleY, circleRadius * 2, circleRadius * 2, 0xffffff);
+                    cloud.add(circle);
+                }
+            }
+
             this.tweens.add({
                 targets: cloud,
                 x: 900,
@@ -51,7 +78,7 @@ export default class GameScene extends Phaser.Scene {
                 ease: 'Linear',
                 repeat: -1,
                 delay: i * 4000,
-                onComplete: () => {
+                onRepeat: () => {
                     cloud.x = -100;
                 }
             });
