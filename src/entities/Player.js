@@ -1,12 +1,13 @@
 // src/game/entities/Player.js
 import {KeyboardInputProvider} from '../InputProvider.js'
+import {FlipFlop} from "./FlipFlop.js";
 
 export class Player {
     constructor(scene, x, y) {
         this.scene = scene;
 
         // Create sprite
-        this.sprite = scene.add.sprite(x, y, 'sprites', 'SurfBoy_move0.png');
+        this.sprite = scene.add.sprite(x, y, 'sprites', 'SurfBoy_paddling0.png');
 
         // Player owns its input
         this.inputProvider = new KeyboardInputProvider(scene);
@@ -36,6 +37,20 @@ export class Player {
             frameRate: 2,
             repeat: -1
         });
+
+        this.scene.anims.create({
+            key: 'throw_flipflop',
+            frames: this.scene.anims.generateFrameNames('sprites', {
+                prefix: 'SurfBoy_shoot',
+                start: 0,
+                end: 0,
+                zeroPad: 0,
+                suffix: '.png'
+            }),
+            frameRate: 4,
+            repeat: 0
+        });
+
 
         this.sprite.play('swim');
     }
@@ -81,7 +96,24 @@ export class Player {
 
     throwFlipFlop() {
         console.log('Throwing flip flop!');
-        // TODO: Create flip flop projectile
+        this.sprite.play('throw_flipflop');
+        this.sprite.once('animationcomplete', () => {
+            this.sprite.play('swim');
+        });
+
+        // Create projectile
+        const flipFlop = new FlipFlop(
+            this.scene,
+            this.sprite.x + 30, // Spawn in front of player
+            this.sprite.y,
+            this.speed
+        );
+
+        // Add to scene's projectiles array
+        if (!this.scene.projectiles) {
+            this.scene.projectiles = [];
+        }
+        this.scene.projectiles.push(flipFlop);
     }
 
     clampPosition() {

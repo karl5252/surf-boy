@@ -86,6 +86,13 @@ export default class GameScene extends Phaser.Scene {
         this.player.update();
         this.wave.tilePositionX += this.player.getSpeed();
 
+        if (this.projectiles) {
+            this.projectiles = this.projectiles.filter(proj => {
+                proj.update();
+                return proj.sprite && proj.sprite.active;
+            });
+        }
+
     }
 
 }
