@@ -16,6 +16,8 @@ export class Player {
         this.speed = 2;
         this.maxSpeed = 10;
         this.minSpeed = 0.5;
+        this.isTransitioning = false; // Track if we're in a transition animation
+        this.lastSpeedState = 'paddle'; // 'paddle' or 'swim'
 
         // Shooting cooldown
         this.canShoot = true;
@@ -132,7 +134,7 @@ export class Player {
         this.scene.anims.create({
             key: 'celebrate',
             frames: this.scene.anims.generateFrameNames('sprites', {
-                prefix: 'SurfBoy_celebrate',
+                prefix: 'SurfBoy_celebration',
                 start: 0,
                 end: 1,
                 zeroPad: 0,
@@ -157,37 +159,64 @@ export class Player {
     }
 
     handleSpeed(intent) {
-        // Right = accelerate
-        if (intent.moveX > 0) {
-            this.speed = Math.min(this.speed + 0.2, this.maxSpeed);
-        }
-        // Left = brake
-        else if (intent.moveX < 0) {
-            this.speed = Math.max(this.speed - 0.3, this.minSpeed);
-        }
-        // Natural slowdown
-        else {
-            this.speed = Math.max(this.speed - 0.05, this.minSpeed);
-        }
+        // Adjust speed based on input
+        if (intent.moveX > 0) this.speed = Math.min(this.speed + 0.2, this.maxSpeed);
+        else if (intent.moveX < 0) this.speed = Math.max(this.speed - 0.3, this.minSpeed);
+        else this.speed = Math.max(this.speed - 0.05, this.minSpeed);
+
+        // Determine target position based on speed
+        const positions = [150, 250, 350];
+        this.targetX = this.speed < 3 ? positions[0] : this.speed < 7 ? positions[1] : positions[2];
+
+        // Smoothly move sprite to target position
+        const speedRatio = (this.speed - this.minSpeed) / (this.maxSpeed - this.minSpeed);
+        const targetX = 200 + speedRatio * 150;
+        this.sprite.x += (targetX - this.sprite.x) * 0.1;
     }
+
 
     updateMovementAnimation() {
         const currentAnim = this.sprite.anims.currentAnim?.key;
 
-        // Don't interrupt special animations
-        if (['throw_flipflop', 'jump', 'land', 'trip', 'recover'].includes(currentAnim)) {
+        // Don't interrupt special animations or transitions
+        if (['throw_flipflop', 'jump', 'land', 'trip'].includes(currentAnim) || this.isTransitioning) {
             return;
         }
 
-        // Simple speed-based animation
-        if (this.speed < 3) {
-            if (currentAnim !== 'paddle') {
+        const SPEED_THRESHOLD = 3;
+
+        if (this.speed < SPEED_THRESHOLD) {
+            // Slow - should be paddling
+            if (this.lastSpeedState === 'swim') {
+                // Transition from swim to paddle - play recover in reverse
+                this.isTransitioning = true;
+                this.sprite.play('recover');
+                this.sprite.anims.reverse(); // Play animation backwards
+
+                this.sprite.once('animationcomplete', () => {
+                    this.isTransitioning = false;
+                    this.sprite.play('paddle');
+                    this.lastSpeedState = 'paddle';
+                });
+            } else if (currentAnim !== 'paddle') {
                 this.sprite.play('paddle');
+                this.lastSpeedState = 'paddle';
             }
         } else {
-            if (currentAnim !== 'swim') {
+            // Fast - should be swimming
+            if (this.lastSpeedState === 'paddle') {
+                // Transition from paddle to swim - play recover forward
+                this.isTransitioning = true;
                 this.sprite.play('recover');
+
+                this.sprite.once('animationcomplete', () => {
+                    this.isTransitioning = false;
+                    this.sprite.play('swim');
+                    this.lastSpeedState = 'swim';
+                });
+            } else if (currentAnim !== 'swim') {
                 this.sprite.play('swim');
+                this.lastSpeedState = 'swim';
             }
         }
     }
