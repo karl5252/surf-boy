@@ -152,6 +152,7 @@ export class Player {
         this.handleSpeed(intent);
         this.handleVerticalMovement(intent);
         this.handleShooting(intent);
+        this.updateMovementAnimation();
         this.clampPosition();
     }
 
@@ -167,6 +168,27 @@ export class Player {
         // Natural slowdown
         else {
             this.speed = Math.max(this.speed - 0.05, this.minSpeed);
+        }
+    }
+
+    updateMovementAnimation() {
+        const currentAnim = this.sprite.anims.currentAnim?.key;
+
+        // Don't interrupt special animations
+        if (['throw_flipflop', 'jump', 'land', 'trip', 'recover'].includes(currentAnim)) {
+            return;
+        }
+
+        // Simple speed-based animation
+        if (this.speed < 3) {
+            if (currentAnim !== 'paddle') {
+                this.sprite.play('paddle');
+            }
+        } else {
+            if (currentAnim !== 'swim') {
+                this.sprite.play('recover');
+                this.sprite.play('swim');
+            }
         }
     }
 
