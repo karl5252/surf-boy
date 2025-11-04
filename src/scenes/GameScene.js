@@ -1,8 +1,9 @@
 import Phaser from 'phaser'
+import {Player} from "../entities/Player.js";
 
 export default class GameScene extends Phaser.Scene {
     constructor() {
-        super('hello-world')
+        super('game')
         this.maxSpeed = 10;
         this.minSpeed = 0;
         this.speed = 0;
@@ -14,11 +15,10 @@ export default class GameScene extends Phaser.Scene {
         this.setupBackground();
         this.setupWater();
         this.setupClouds();
-        this.setupPlayer();
-
+        this.player = new Player(this, 200, 500);
         // TODO:
         // add obstacles
-        // make obstacles zap to the left depedning on player speed
+        // make obstacles zap to the left depending on player speed
         // add collisions -  harmful and beneficial
         // add score
         // add timer
@@ -29,27 +29,6 @@ export default class GameScene extends Phaser.Scene {
 
         this.cursors = this.input.keyboard.createCursorKeys();
 
-    }
-
-    setupPlayer() {
-        const surfBoy = this.add.sprite(200, 500, 'sprites', 'SurfBoy_move0.png');
-        this.surfBoy = surfBoy;
-
-        // create surfBoy swimming animation
-        this.anims.create({
-            key: 'swim',
-            frames: this.anims.generateFrameNames('sprites', {
-                prefix: 'SurfBoy_move',
-                start: 0,
-                end: 1,
-                zeroPad: 0,
-                suffix: '.png'
-            }),
-            frameRate: 2,
-            repeat: -1
-        });
-
-        surfBoy.play('swim');
     }
 
     setupClouds() {
@@ -104,28 +83,9 @@ export default class GameScene extends Phaser.Scene {
     }
 
     update() {
-        // Simple left/right movement
-        // Accelerate/decelerate
-        if (this.cursors.right.isDown) {
-            this.speed = Math.min(this.speed + 0.2, this.maxSpeed);
-            this.surfBoy.x += this.speed;
-        } else if (this.cursors.left.isDown) {
-            this.speed = Math.max(this.speed - 0.3, this.minSpeed);
-            this.surfBoy.x -= this.speed;
-        }
-        this.wave.tilePositionX += this.speed;
+        this.player.update();
+        this.wave.tilePositionX += this.player.getSpeed();
 
-        // Simple up/down movement
-        if (this.cursors.up.isDown) {
-            this.surfBoy.y -= 5;
-        }
-        else if (this.cursors.down.isDown) {
-            this.surfBoy.y += 5;
-        }
-
-        // Keep player on screen
-        this.surfBoy.x = Phaser.Math.Clamp(this.surfBoy.x, 50, 550);
-        this.surfBoy.y = Phaser.Math.Clamp(this.surfBoy.y, 320, 580);
     }
 
 }
