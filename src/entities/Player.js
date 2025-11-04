@@ -39,6 +39,19 @@ export class Player {
         });
 
         this.scene.anims.create({
+            key: 'paddle',
+            frames: this.scene.anims.generateFrameNames('sprites', {
+                prefix: 'SurfBoy_paddling',
+                start: 0,
+                end: 1,
+                zeroPad: 0,
+                suffix: '.png'
+            }),
+            frameRate: 2,
+            repeat: -1
+        });
+
+        this.scene.anims.create({
             key: 'throw_flipflop',
             frames: this.scene.anims.generateFrameNames('sprites', {
                 prefix: 'SurfBoy_shoot',
@@ -51,6 +64,71 @@ export class Player {
             repeat: 0
         });
 
+        this.scene.anims.create({
+            key: 'jump',
+            frames: this.scene.anims.generateFrameNames('sprites', {
+                prefix: 'SurfBoy_jump',
+                start: 0,
+                end: 1,
+                zeroPad: 0,
+                suffix: '.png'
+            }),
+            frameRate: 2,
+            repeat: 0
+        });
+
+        this.scene.anims.create({
+            key: 'land',
+            frames: this.scene.anims.generateFrameNames('sprites', {
+                prefix: 'SurfBoy_fall',
+                start: 0,
+                end: 1,
+                zeroPad: 0,
+                suffix: '.png'
+            }),
+            frameRate: 2,
+            repeat: 0
+        });
+
+        this.scene.anims.create({
+            key: 'trip',
+            frames: this.scene.anims.generateFrameNames('sprites', {
+                prefix: 'SurfBoy_trip',
+                start: 0,
+                end: 1,
+                zeroPad: 0,
+                suffix: '.png'
+            }),
+            frameRate: 2,
+            repeat: 0
+        });
+
+        this.scene.anims.create({
+            key: 'recover',
+            frames: this.scene.anims.generateFrameNames('sprites', {
+                prefix: 'SurfBoy_getup',
+                start: 0,
+                end: 0,
+                zeroPad: 0,
+                suffix: '.png'
+            }),
+            frameRate: 2,
+            repeat: 0
+        });
+
+        this.scene.anims.create({
+            key: 'celebrate',
+            frames: this.scene.anims.generateFrameNames('sprites', {
+                prefix: 'SurfBoy_celebrate',
+                start: 0,
+                end: 1,
+                zeroPad: 0,
+                suffix: '.png'
+            }),
+            frameRate: 2,
+            repeat: -1
+
+        });
 
         this.sprite.play('swim');
     }
