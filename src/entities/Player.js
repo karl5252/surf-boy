@@ -159,21 +159,19 @@ export class Player {
     }
 
     handleSpeed(intent) {
+        // Store if player is actively paddling
+        this.isActivelyPaddling = intent.moveX > 0;
+
         // Adjust speed based on input
-        if (intent.moveX > 0) this.speed = Math.min(this.speed + 0.2, this.maxSpeed);
+        if (intent.moveX > 0) this.speed = Math.min(this.speed + 0.1, this.maxSpeed); // Was 0.2
         else if (intent.moveX < 0) this.speed = Math.max(this.speed - 0.3, this.minSpeed);
         else this.speed = Math.max(this.speed - 0.05, this.minSpeed);
 
         // Determine target position based on speed
-        const positions = [150, 250, 350];
-        this.targetX = this.speed < 3 ? positions[0] : this.speed < 7 ? positions[1] : positions[2];
-
-        // Smoothly move sprite to target position
         const speedRatio = (this.speed - this.minSpeed) / (this.maxSpeed - this.minSpeed);
         const targetX = 200 + speedRatio * 150;
         this.sprite.x += (targetX - this.sprite.x) * 0.1;
     }
-
 
     updateMovementAnimation() {
         const currentAnim = this.sprite.anims.currentAnim?.key;
@@ -183,7 +181,7 @@ export class Player {
             return;
         }
 
-        const SPEED_THRESHOLD = 3;
+        const SPEED_THRESHOLD = 5;  // was 3
 
         if (this.speed < SPEED_THRESHOLD) {
             // Slow - should be paddling
@@ -191,19 +189,24 @@ export class Player {
                 // Transition from swim to paddle - play recover in reverse
                 this.isTransitioning = true;
                 this.sprite.play('recover');
-                this.sprite.anims.reverse(); // Play animation backwards
+                this.sprite.anims.reverse();
 
                 this.sprite.once('animationcomplete', () => {
                     this.isTransitioning = false;
                     this.sprite.play('paddle');
+                    this.updatePaddleSpeed(); // Set initial speed
                     this.lastSpeedState = 'paddle';
                 });
             } else if (currentAnim !== 'paddle') {
                 this.sprite.play('paddle');
                 this.lastSpeedState = 'paddle';
             }
+
+            // Update paddle animation speed
+            this.updatePaddleSpeed();
+
         } else {
-            // Fast - should be swimming
+            // Fast - should be swimming (or is it sailing...)
             if (this.lastSpeedState === 'paddle') {
                 // Transition from paddle to swim - play recover forward
                 this.isTransitioning = true;
@@ -218,6 +221,16 @@ export class Player {
                 this.sprite.play('swim');
                 this.lastSpeedState = 'swim';
             }
+        }
+    }
+
+    updatePaddleSpeed() {
+        if (this.sprite.anims.currentAnim?.key !== 'paddle') return;
+
+        if (this.isActivelyPaddling) {
+            this.sprite.anims.timeScale = 3; // 3x speed = frantic
+        } else {
+            this.sprite.anims.timeScale = 0.5; // 0.5x speed = lazy
         }
     }
 
