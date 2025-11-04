@@ -117,6 +117,19 @@ export class Player {
         });
 
         this.scene.anims.create({
+            key: 'loose',
+            frames: this.scene.anims.generateFrameNames('sprites', {
+                prefix: 'SurfBoy_loose',
+                start: 0,
+                end: 1,
+                zeroPad: 0,
+                suffix: '.png'
+            }),
+            frameRate: 2,
+            repeat: -1
+        });
+
+        this.scene.anims.create({
             key: 'celebrate',
             frames: this.scene.anims.generateFrameNames('sprites', {
                 prefix: 'SurfBoy_celebrate',
@@ -203,5 +216,25 @@ export class Player {
 
     getSpeed() {
         return this.speed;
+    }
+
+    playDeathAnimation() {
+        const fallRepeat = Math.floor(this.speed / 2); // Faster = more falls
+
+        this.sprite.play('land');
+        this.sprite.anims.currentAnim.repeat = fallRepeat;
+
+        this.sprite.once('animationcomplete', () => {
+            this.sprite.play('trip');
+
+            this.sprite.once('animationcomplete', () => {
+                this.sprite.play('loose');
+
+                this.scene.time.delayedCall(1500, () => {
+                    this.sprite.stop();
+
+                });
+            });
+        });
     }
 }
