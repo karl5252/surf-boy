@@ -23,6 +23,9 @@ export default class MenuScene extends Phaser.Scene {
         // Copyright text
         this.createCopyright();
 
+        // Version
+        this.createVersionText();
+
         // Start game on SPACE or ENTER
         this.input.keyboard.once('keydown-SPACE', () => this.startGame());
         this.input.keyboard.once('keydown-ENTER', () => this.startGame());
@@ -56,7 +59,7 @@ export default class MenuScene extends Phaser.Scene {
 
         // Play animation
         this.titleSprite.play('title_animate');
-        
+
     }
 
     createPushStart() {
@@ -140,5 +143,23 @@ export default class MenuScene extends Phaser.Scene {
         this.cameras.main.once('camerafadeoutcomplete', () => {
             this.scene.start('game');
         });
+    }
+
+    createVersionText() {
+        // add version text at bottom right
+        // read buildInfo.json via import.meta.env.VITE_APP_VERSION
+        const centerX = 780;
+        const versionY = 580;
+
+        const version = import.meta.env.VITE_APP_VERSION || 'dev';
+
+        const versionText = this.add.text(centerX, versionY, `v${version}`, {
+            fontSize: '14px',
+            fontFamily: 'Courier New, monospace',
+            color: '#6b7280', // Dark Gray
+            align: 'right'
+        });
+        versionText.setOrigin(1, 0.5);
+
     }
 }
