@@ -20,12 +20,35 @@ export class BaseInputProvider {
 
 export class KeyboardInputProvider extends BaseInputProvider {
     constructor(scene) {
-        super(scene)
-        this.setupKeys()
-
-        // Track firing state
+        super(scene);
+        this.setupKeys();
         this.lastFireState = false;
+        this.inputDisabledUntil = 0;
+    }
 
+    disableInput(timeMs) {
+        this.inputDisabledUntil = this.scene.time.now + timeMs;
+    }
+
+    getIntent() {
+        // short-circuit when disabled
+        if (this.inputDisabledUntil && this.scene.time.now < this.inputDisabledUntil) {
+            // keep lastFireState roughly in sync so we don't "just press" after unlock
+            this.lastFireState = this.fireKey.isDown;
+            return {moveX: 0, moveY: 0, fire: false, disabled: true};
+        }
+
+        let moveX = 0, moveY = 0;
+        if (this.moveKeys.left.isDown) moveX -= 1;
+        if (this.moveKeys.right.isDown) moveX += 1;
+        if (this.moveKeys.up.isDown) moveY -= 1;
+        if (this.moveKeys.down.isDown) moveY += 1;
+
+        const currentFireState = this.fireKey.isDown;
+        const firePressed = currentFireState && !this.lastFireState;
+        this.lastFireState = currentFireState;
+
+        return {moveX, moveY, fire: firePressed, disabled: false};
     }
 
     setupKeys() {
@@ -59,32 +82,4 @@ export class KeyboardInputProvider extends BaseInputProvider {
         console.debug(`Keyboard controls setup for ${this.scheme} scheme`)
     }
 
-    getIntent() {
-        // Movement
-        let moveX = 0
-        let moveY = 0
-
-        if (this.moveKeys.left.isDown) moveX -= 1
-        if (this.moveKeys.right.isDown) moveX += 1
-        if (this.moveKeys.up.isDown) moveY -= 1
-        if (this.moveKeys.down.isDown) moveY += 1
-
-        const currentFireState = this.fireKey.isDown;
-
-        // Detect new press (just pressed this frame)
-        const firePressed = currentFireState && !this.lastFireState;
-
-        this.lastFireState = currentFireState;
-
-        return {
-            moveX,
-            moveY,
-            fire: firePressed,
-        }
-    }
-
-    disableInput(timeMs) {
-        // for given time just ignore input
-        this.inputDisabledUntil = this.scene.time.now + timeMs;
-    }
 }
