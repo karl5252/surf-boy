@@ -25,9 +25,6 @@ export class Obstacle {
 
         // Physics - CRITICAL!
         scene.physics.add.existing(this.sprite);
-        this.sprite.body.setVelocityX(-speed * 50); // Move left
-
-        console.log(`Set velocity to: ${-speed * 50}`);
 
         // Set initial collider
         this.updateCollider();
@@ -79,6 +76,10 @@ export class Obstacle {
             );
             this.sprite.body.enable = colliderConfig.enabled !== false;
         }
+    }
+
+    startMoving(speed) {
+        this.sprite.body.setVelocityX(-speed * 50);
     }
 
     onCollision(player) {

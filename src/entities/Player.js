@@ -269,6 +269,7 @@ export class Player {
             this.scene.projectiles = [];
         }
         this.scene.projectiles.push(flipFlop);
+        this.scene.projectilesGroup.add(flipFlop.sprite);
     }
 
     clampPosition() {

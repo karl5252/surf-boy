@@ -16,6 +16,8 @@ export default class GameScene extends Phaser.Scene {
         this.setupBackground();
         this.setupWater();
         this.setupClouds();
+        this.obstaclesGroup = this.physics.add.group();
+        this.projectilesGroup = this.physics.add.group();
         this.obstacles = [];
         this.projectiles = [];
 
@@ -31,12 +33,10 @@ export default class GameScene extends Phaser.Scene {
         // add restart option
         // add sound effects and background music
 
-        this.cursors = this.input.keyboard.createCursorKeys();
-
         // Setup collision
         this.physics.add.overlap(
             this.player.sprite,
-            this.obstacles.map(o => o.sprite),
+            this.obstaclesGroup,
             this.handleObstacleCollision,
             null,
             this
@@ -51,8 +51,8 @@ export default class GameScene extends Phaser.Scene {
         });
 
         this.physics.add.overlap(
-            this.projectiles.map(p => p.sprite),
-            this.obstacles.map(o => o.sprite),
+            this.projectilesGroup,
+            this.obstaclesGroup,
             this.handleProjectileObstacleCollision,
             null,
             this
@@ -152,6 +152,9 @@ export default class GameScene extends Phaser.Scene {
         );
 
         this.obstacles.push(obstacle);
+        this.obstaclesGroup.add(obstacle.sprite);
+
+        obstacle.startMoving(this.player.getSpeed());
     }
 
     handleObstacleCollision(playerSprite, obstacleSprite) {
