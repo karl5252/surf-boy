@@ -1,10 +1,12 @@
 // InputProvider.js
 
+import {logger} from "./utils/Logger.js";
+
 export class BaseInputProvider {
     constructor(scene) {
         this.scene = scene
         this.scheme = 'arrows'
-        console.debug('InputProvider using scheme:', this.scheme)
+        logger.debug('InputProvider using scheme:', this.scheme)
     }
 
     getIntent() {

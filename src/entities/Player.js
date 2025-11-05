@@ -26,6 +26,13 @@ export class Player {
         this.shootCooldown = 500; // ms between shots
         scene.physics.add.existing(this.sprite);
 
+        // Invulnerability system
+        this.isInvulnerable = false;
+        this.invulnerabilityTimer = null;
+        this.blinkTimer = null;
+
+        // Animation state
+        this.isPlayingDeathAnimation = false;
 
         this.setupAnimations();
     }
@@ -154,6 +161,10 @@ export class Player {
 
     update() {
         const intent = this.inputProvider.getIntent();
+
+        if (this.isPlayingDeathAnimation) {
+            return;
+        }
 
         this.handleSpeed(intent);
         this.handleVerticalMovement(intent);
@@ -289,30 +300,113 @@ export class Player {
     }
 
     takeDamage() {
-        this.speed = Math.max(this.speed - 0.05, this.minSpeed);
-        // temporarily disable player control
+        // Can't take damage if invulnerable or already dying
+        if (this.isInvulnerable || this.isPlayingDeathAnimation) {
+            return;
+        }
+
+        logger.info('Player taking damage', {
+            currentSpeed: this.speed,
+            wasInvulnerable: this.isInvulnerable
+        });
+
+        this.speed = Math.max(this.speed - 2, this.minSpeed); // Bigger penalty
+
+        // Become invulnerable during death animation
+        this.isInvulnerable = true;
+
+        // Disable input during death animation
         this.inputProvider.disableInput(2500);
 
         this.playDeathAnimation();
     }
 
     playDeathAnimation() {
-        const fallRepeat = Math.floor(this.speed / 2); // Faster = more falls
+        this.isPlayingDeathAnimation = true;
 
+        const fallRepeat = Math.floor(this.speed / 2);
+
+        // Land/fall animation
         this.sprite.play('land');
         this.sprite.anims.currentAnim.repeat = fallRepeat;
 
         this.sprite.once('animationcomplete', () => {
+            // Trip animation
             this.sprite.play('trip');
 
             this.sprite.once('animationcomplete', () => {
+                // Drowning animation (loose)
                 this.sprite.play('loose');
 
+                // After drowning, recover with invulnerability
                 this.scene.time.delayedCall(1500, () => {
-                    this.sprite.stop();
-
+                    this.recoverFromDamage();
                 });
             });
         });
+    }
+
+    recoverFromDamage() {
+        logger.info('Player recovering from damage');
+
+        // Stop drowning animation
+        this.sprite.stop();
+
+        // Return to appropriate movement state
+        this.isPlayingDeathAnimation = false;
+
+        if (this.speed < 5) {
+            this.sprite.play('paddle');
+            this.lastSpeedState = 'paddle';
+        } else {
+            this.sprite.play('swim');
+            this.lastSpeedState = 'swim';
+        }
+
+        // Start invulnerability period with blinking
+        this.startInvulnerabilityPeriod(2000); // 2 seconds invulnerable
+    }
+
+    startInvulnerabilityPeriod(duration) {
+        this.isInvulnerable = true;
+
+        // Clear any existing timers
+        if (this.invulnerabilityTimer) {
+            this.invulnerabilityTimer.remove();
+        }
+        if (this.blinkTimer) {
+            this.blinkTimer.remove();
+        }
+
+        // Blink effect
+        this.blinkTimer = this.scene.time.addEvent({
+            delay: 100, // Blink every 100ms
+            callback: () => {
+                this.sprite.alpha = this.sprite.alpha === 1 ? 0.3 : 1;
+            },
+            repeat: (duration / 100) - 1 // Number of blinks
+        });
+
+        // End invulnerability
+        this.invulnerabilityTimer = this.scene.time.delayedCall(duration, () => {
+            this.endInvulnerability();
+        });
+
+        logger.info('Invulnerability started', {duration});
+    }
+
+    endInvulnerability() {
+        this.isInvulnerable = false;
+
+        // Stop blinking
+        if (this.blinkTimer) {
+            this.blinkTimer.remove();
+            this.blinkTimer = null;
+        }
+
+        // Ensure sprite is fully visible
+        this.sprite.setAlpha(1);
+
+        logger.info('Invulnerability ended');
     }
 }

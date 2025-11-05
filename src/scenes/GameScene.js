@@ -143,7 +143,7 @@ export default class GameScene extends Phaser.Scene {
     }
 
     spawnObstacle() {
-        const types = ['SeagullFly', 'SeagullFly', 'Seaweed', 'Sub', 'Buoy', 'Shark', 'Ball'];
+        const types = ['SeagullFly', 'WindSurfer', 'SeagullFly', 'Seaweed', 'Sub', 'Buoy', 'Shark', 'Ball'];
         const randomType = Phaser.Utils.Array.GetRandom(types);
         const randomY = Phaser.Math.Between(400, 580);
 
