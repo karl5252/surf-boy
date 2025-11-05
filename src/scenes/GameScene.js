@@ -95,7 +95,6 @@ export default class GameScene extends Phaser.Scene {
                 img.setOrigin(0.5, 0.5);
                 cloud.add(img);
             } else {
-                // fallback: proceduralna chmura z kółek
                 for (let j = 0; j < Phaser.Math.Between(3, 6); j++) {
                     const circleX = Phaser.Math.Between(-30, 30);
                     const circleY = Phaser.Math.Between(-20, 20);
