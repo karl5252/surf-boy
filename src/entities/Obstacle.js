@@ -1,6 +1,8 @@
 import {ObstacleTypes} from "../game/types/ObstacleTypes.js";
 import {DEPTH} from "../game/constants/Depth.js";
 import {logger} from "../utils/Logger.js";
+import {EventBus} from "../EventBus.js";
+import {EventNames} from "../events/EventNames.js";
 
 export class Obstacle {
     constructor(scene, x, y, type, speed) {
@@ -202,7 +204,6 @@ export class Obstacle {
     clampPosition() {
 
         // eslint-disable-next-line no-undef
-
         this.sprite.y = Phaser.Math.Clamp(this.sprite.y, 380, 580);
 
     }
@@ -210,6 +211,12 @@ export class Obstacle {
     onDestroyed() {
         // TODO: Play destruction animation/particles
         logger.info(`${this.type} destroyed!`);
+
+        EventBus.emit(EventNames.ENEMY_DESTROYED, {
+            type: this.type,
+            points: this.config.points || 100
+        });
+
         this.destroy();
     }
 

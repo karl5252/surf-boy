@@ -3,6 +3,8 @@ import {KeyboardInputProvider} from '../InputProvider.js'
 import {FlipFlop} from "./FlipFlop.js";
 import {DEPTH} from "../game/constants/Depth.js";
 import {logger} from "../utils/Logger.js";
+import {EventBus} from "../EventBus.js";
+import {EventNames} from "../events/EventNames.js";
 
 export class Player {
     constructor(scene, x, y) {
@@ -107,7 +109,7 @@ export class Player {
                 zeroPad: 0,
                 suffix: '.png'
             }),
-            frameRate: 2,
+            frameRate: 4,
             repeat: 0
         });
 
@@ -120,7 +122,7 @@ export class Player {
                 zeroPad: 0,
                 suffix: '.png'
             }),
-            frameRate: 2,
+            frameRate: 4,
             repeat: 0
         });
 
@@ -134,7 +136,7 @@ export class Player {
                 suffix: '.png'
             }),
             frameRate: 2,
-            repeat: 0
+            repeat: 2
         });
 
         this.scene.anims.create({
@@ -159,7 +161,7 @@ export class Player {
                 zeroPad: 0,
                 suffix: '.png'
             }),
-            frameRate: 2,
+            frameRate: 3,
             repeat: -1
         });
 
@@ -358,11 +360,16 @@ export class Player {
             wasInvulnerable: this.isInvulnerable
         });
 
+        EventBus.emit(EventNames.PLAYER_HIT);
+
         // Small speed reduction on hit
         this.speed = Math.max(this.speed - 1, this.minSpeed);
 
         // Become invulnerable during death animation
         this.isInvulnerable = true;
+
+        this.sprite.body.checkCollision.none = true; // should not collide during death
+
 
         // Disable input during death animation
         this.inputProvider.disableInput(2500);
@@ -375,11 +382,8 @@ export class Player {
     playDeathAnimation() {
         this.isPlayingDeathAnimation = true;
 
-        const fallRepeat = Math.floor(this.speed / 2);
-
         // Land/fall animation - still moving, slowing down
         this.sprite.play('land');
-        this.sprite.anims.currentAnim.repeat = fallRepeat;
 
         // Gradual slowdown during land/fall
         this.scene.tweens.add({
@@ -499,6 +503,8 @@ export class Player {
 
         this.sprite.play('paddle');
         this.lastSpeedState = 'paddle';
+
+        this.sprite.body.checkCollision.none = false; // Re-enable collisions
 
         // Start invulnerability period with blinking
         this.startInvulnerabilityPeriod(2000); // 2 seconds invulnerable

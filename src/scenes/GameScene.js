@@ -10,6 +10,7 @@ import {GameUI} from "../ui/GameUi.js";
 export default class GameScene extends Phaser.Scene {
     constructor() {
         super('game')
+        this.lives = 3;
         this.maxSpeed = 12;
         this.minSpeed = 0;
         this.speed = 0;
@@ -53,10 +54,7 @@ export default class GameScene extends Phaser.Scene {
 
         this.player = new Player(this, 200, 500);
         // TODO:
-        // refactor
-        // add score
-        // add winning condition (if any hehe)
-        // add game over condition- trip over three times
+
         // add restart option
         // add sound effects and background music
 
@@ -87,6 +85,10 @@ export default class GameScene extends Phaser.Scene {
             null,
             this
         );
+        // events
+        EventBus.on(EventNames.PLAYER_HIT, this.handlePlayerHit, this);
+        EventBus.on(EventNames.ENEMY_DESTROYED, this.handleEnemyDestroyed, this);
+        // ui
 
         this.gameUI = new GameUI(this);
 
@@ -140,8 +142,9 @@ export default class GameScene extends Phaser.Scene {
 
         // Stop physics (now that it's unpaused)
         this.physics.pause()
+        this.shutdown()
         this.scene.stop('game')
-        this.scene.start('main-menu')
+        this.scene.start('menu')
         logger.info('Returned to main menu from game scene')
     }
 
@@ -277,6 +280,51 @@ export default class GameScene extends Phaser.Scene {
         }
     }
 
+    handlePlayerHit() {
+        if (this.lives <= 0) return; // Already game over
+
+        this.lives--;
+
+        // Emit for UI
+        logger.info('Player lost a life', {livesRemaining: this.lives});
+
+        EventBus.emit(EventNames.PLAYER_LIVES_CHANGED, {lives: this.lives});
+
+        // Check game over
+        if (this.lives <= 0) {
+            this.triggerGameOver();
+        }
+    }
+
+    handleEnemyDestroyed(data) {
+        const points = data.points || 100;
+        this.score += points;
+        EventBus.emit(EventNames.SCORE_UPDATED, {score: this.score});
+    }
+
+    triggerGameOver() {
+        logger.info('Game Over!', {
+            finalScore: this.score,
+            finalDistance: Math.floor(this.distance)
+        });
+
+        this.isPaused = true;
+        this.physics.pause();
+        this.tweens.pauseAll();
+        this.time.paused = true;
+        this.player.inputProvider.disableInput(999999);
+        if (this.escKey) {
+            this.escKey.removeAllListeners()
+            this.escKey = null
+        }
+
+        EventBus.emit(EventNames.GAME_OVER, {
+            score: this.score,
+            distance: Math.floor(this.distance)
+        });
+    }
+
+
     update(time, delta) {
         if (this.isPaused) {
             return;
@@ -322,6 +370,11 @@ export default class GameScene extends Phaser.Scene {
             obs.update();
             return obs.sprite && obs.sprite.active;
         });
+
+        if (this.time.now % 100 < 20) {
+            EventBus.emit(EventNames.DISTANCE_UPDATED, {distance: this.distance});
+            EventBus.emit(EventNames.SPEED_UPDATED, {speed: this.player.getSpeed()});
+        }
 
     }
 
@@ -374,6 +427,9 @@ export default class GameScene extends Phaser.Scene {
     }
 
     shutdown() {
+        EventBus.off(EventNames.PLAYER_HIT, this.handlePlayerHit, this);
+        EventBus.off(EventNames.ENEMY_DESTROYED, this.handleEnemyDestroyed, this);
+
         if (this.gameUI) {
             this.gameUI.destroy();
             this.gameUI = null;

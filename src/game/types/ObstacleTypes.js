@@ -6,6 +6,7 @@ export const ObstacleTypes = {
         harmful: true,
         damage: 1,
         hitpoints: 1,
+        points: 2,
         dynamicCollider: false,
         colliders: {
             default: {width: 50, height: 15, offsetX: 0, offsetY: 15, enabled: true}
@@ -21,6 +22,7 @@ export const ObstacleTypes = {
         harmful: true,
         damage: 1,
         hitpoints: 3,
+        points: 5,
         dynamicCollider: false,
         colliders: {
             default: {width: 50, height: 30, enabled: true}
@@ -38,6 +40,7 @@ export const ObstacleTypes = {
         harmful: true,
         damage: 1,
         hitpoints: 8,
+        points: 100,
         dynamicCollider: false,
         colliders: {
             default: {width: 60, height: 25, offsetY: 60, enabled: true}
@@ -49,6 +52,7 @@ export const ObstacleTypes = {
         harmful: true,
         damage: 1,
         hitpoints: 4,
+        points: 5,
         dynamicCollider: false,
         colliders: {
             default: {width: 30, height: 45, enabled: true}
@@ -61,6 +65,7 @@ export const ObstacleTypes = {
         harmful: true,
         damage: 1,
         hitpoints: 1,
+        points: 1,
         dynamicCollider: false,
         colliders: {
             default: {height: 20, enabled: true}
@@ -76,6 +81,7 @@ export const ObstacleTypes = {
         harmful: true,
         damage: 1,
         hitpoints: 4,
+        points: 5,
         dynamicCollider: false,
         colliders: {
             default: {width: 55, height: 40, enabled: true}
@@ -91,6 +97,7 @@ export const ObstacleTypes = {
         harmful: true,
         damage: 1,
         hitpoints: 2,
+        points: 1,
         dynamicCollider: false,
         colliders: {
             default: {width: 50, height: 40, enabled: true}
@@ -108,6 +115,7 @@ export const ObstacleTypes = {
         harmful: true,
         damage: 2,
         hitpoints: 6,
+        points: 10,
         dynamicCollider: false,
         colliders: {
             default: {width: 60, height: 40, enabled: true}
@@ -125,6 +133,7 @@ export const ObstacleTypes = {
         frameRate: 2,
         harmful: false,
         hitpoints: 3,
+        points: 2,
         powerup: true, // Tide boost!
         dynamicCollider: true, // ← ENABLE dynamic collider!
         colliders: {
