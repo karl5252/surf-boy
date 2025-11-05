@@ -33,5 +33,21 @@ export class GameUI {
         }).setOrigin(0.5, 0);
         this.uiRoot.add(this.distanceText);
 
+        // Lives
+        this.livesContainer = this.scene.add.container(width - 20, 20);
+        this.heartSprites = [];
+
+        const heartSpacing = 40; // Space between hearts
+        for (let i = 0; i < 3; i++) {
+            const heart = this.scene.add.sprite(-i * heartSpacing, 0, 'sprites', 'Heart_full.png')
+                .setOrigin(1, 0)
+                .setScale(1.2);
+
+            this.heartSprites.push(heart);
+            this.livesContainer.add(heart);
+        }
+
+        this.uiRoot.add(this.livesContainer);
+
     }
 }
