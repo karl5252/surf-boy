@@ -24,6 +24,8 @@ export class Player {
         // Shooting cooldown
         this.canShoot = true;
         this.shootCooldown = 500; // ms between shots
+        scene.physics.add.existing(this.sprite);
+
 
         this.setupAnimations();
     }
@@ -284,6 +286,14 @@ export class Player {
 
     getSpeed() {
         return this.speed;
+    }
+
+    takeDamage() {
+        this.speed = Math.max(this.speed - 0.05, this.minSpeed);
+        // temporarily disable player control
+        this.inputProvider.disableInput(2500);
+
+        this.playDeathAnimation();
     }
 
     playDeathAnimation() {

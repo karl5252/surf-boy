@@ -82,4 +82,9 @@ export class KeyboardInputProvider extends BaseInputProvider {
             fire: firePressed,
         }
     }
+
+    disableInput(timeMs) {
+        // for given time just ignore input
+        this.inputDisabledUntil = this.scene.time.now + timeMs;
+    }
 }

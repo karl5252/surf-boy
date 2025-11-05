@@ -166,6 +166,7 @@ export default class GameScene extends Phaser.Scene {
         const player = this.player;
 
         if (obstacle) {
+            logger.info("Player collided with obstacle")
             obstacle.onCollision(player);
         }
     }
