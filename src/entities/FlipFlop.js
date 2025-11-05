@@ -7,7 +7,6 @@ export class FlipFlop {
         this.sprite = scene.add.sprite(x, y, 'sprites', 'FlipFlop0.png');
 
         scene.physics.add.existing(this.sprite);
-        this.sprite.body.setVelocityX(this.speed * 50);
 
         // Add reference
         this.sprite.flipflop = this;
@@ -32,6 +31,10 @@ export class FlipFlop {
                 repeat: -1
             });
         }
+    }
+
+    startMoving() {
+        this.sprite.body.setVelocityX(this.speed * 50);
     }
 
     update() {

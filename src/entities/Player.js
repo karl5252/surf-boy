@@ -270,6 +270,7 @@ export class Player {
         }
         this.scene.projectiles.push(flipFlop);
         this.scene.projectilesGroup.add(flipFlop.sprite);
+        flipFlop.startMoving();
     }
 
     clampPosition() {
