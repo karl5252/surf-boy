@@ -5,6 +5,7 @@ import {DEPTH} from "../game/constants/Depth.js";
 import {logger} from "../utils/Logger.js";
 import {EventNames} from "../events/EventNames.js";
 import {EventBus} from "../EventBus.js";
+import {GameUI} from "../ui/GameUi.js";
 
 export default class GameScene extends Phaser.Scene {
     constructor() {
@@ -86,6 +87,8 @@ export default class GameScene extends Phaser.Scene {
             null,
             this
         );
+
+        this.gameUI = new GameUI(this);
 
     }
 
