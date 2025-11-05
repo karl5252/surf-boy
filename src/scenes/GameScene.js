@@ -369,4 +369,11 @@ export default class GameScene extends Phaser.Scene {
             });
         }
     }
+
+    shutdown() {
+        if (this.gameUI) {
+            this.gameUI.destroy();
+            this.gameUI = null;
+        }
+    }
 }

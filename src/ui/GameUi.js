@@ -22,5 +22,16 @@ export class GameUI {
             strokeThickness: 4
         });
         this.uiRoot.add(this.scoreText);
+
+        // Distance
+        this.distanceText = this.scene.add.text(width / 2, 20, 'DISTANCE: 0m', {
+            fontSize: '24px',
+            fontFamily: 'Courier New, monospace',
+            color: '#ffffff',
+            stroke: '#000000',
+            strokeThickness: 4
+        }).setOrigin(0.5, 0);
+        this.uiRoot.add(this.distanceText);
+
     }
 }
