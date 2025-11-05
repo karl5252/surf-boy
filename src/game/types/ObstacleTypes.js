@@ -122,12 +122,18 @@ export const ObstacleTypes = {
     Wave: {
         frames: ['Wave0.png', 'Wave1.png', 'Wave2.png', 'Wave3.png', 'Wave4.png', 'Wave5.png', 'Wave5.png', 'Wave4.png',
             'Wave3.png', 'Wave2.png', 'Wave1.png', 'Wave0.png'],
-        frameRate: 3,
+        frameRate: 2,
         harmful: false,
         hitpoints: 3,
         powerup: true, // Tide boost!
-        dynamicCollider: false,
+        dynamicCollider: true, // ← ENABLE dynamic collider!
         colliders: {
+            'Wave0.png': {width: 40, height: 40, offsetX: 0, offsetY: 0, enabled: true},
+            'Wave1.png': {width: 40, height: 30, offsetX: 0, offsetY: 5, enabled: true},
+            'Wave2.png': {width: 40, height: 20, offsetX: 0, offsetY: 10, enabled: true},
+            'Wave3.png': {width: 40, height: 15, offsetX: 0, offsetY: 12.5, enabled: true},
+            'Wave4.png': {width: 40, height: 10, offsetX: 0, offsetY: 15, enabled: true},
+            'Wave5.png': {width: 40, height: 5, offsetX: 0, offsetY: 17.5, enabled: false}, // Almost nothing or maybe disabled
             default: {width: 40, height: 40, enabled: true}
         },
         movement: {

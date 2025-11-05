@@ -1,7 +1,7 @@
 {
   "name": "surf-boy",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "gen:keys": "node scripts/generate-keys.mjs 5",

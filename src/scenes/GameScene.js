@@ -69,8 +69,11 @@ export default class GameScene extends Phaser.Scene {
         );
 
         // Spawn obstacles periodically
+        this.obstacleSpawnDelay = 2000;
+        this.minSpawnDelay = 800;
+
         this.obstacleTimer = this.time.addEvent({
-            delay: 2000,
+            delay: this.obstacleSpawnDelay,
             callback: this.spawnObstacle,
             callbackScope: this,
             loop: true
@@ -279,14 +282,16 @@ export default class GameScene extends Phaser.Scene {
             this.baseGameSpeed = Math.min(this.baseGameSpeed + 0.3, this.maxBaseSpeed);
             this.lastSpeedIncrease = Math.floor(this.distance / 100);
 
-            // INCREASE PLAYER'S MAX SPEED TOO
-            this.player.increaseMaxSpeed(0.5);
-
             logger.info('Difficulty increased!', {
                 baseSpeed: this.baseGameSpeed,
                 playerMaxSpeed: this.player.maxSpeed,
                 distance: Math.floor(this.distance)
             });
+            // INCREASE PLAYER'S MAX SPEED TOO
+            this.player.increaseMaxSpeed(0.5);
+
+            this.updateSpawnRate();  // Adjust spawn rate based on new distance
+
         }
         this.player.update();
         this.wave.tilePositionX += this.baseGameSpeed * 2;
@@ -332,5 +337,33 @@ export default class GameScene extends Phaser.Scene {
         });
         this.baseGameSpeed = 2.0;
         this.lastSpeedIncrease = Math.floor(this.distance / 100); // Sync milestone!
+    }
+
+    updateSpawnRate() {
+        const distanceKm = Math.floor(this.distance / 100);
+        let newDelay;
+
+        // Distance-based spawn rates
+        if (distanceKm < 5) {
+            newDelay = 2000; // 0-500m: Easy (0.5 obstacles/sec)
+        } else if (distanceKm < 10) {
+            newDelay = 1600; // 500-1000m: Medium (0.625/sec)
+        } else if (distanceKm < 20) {
+            newDelay = 1200; // 1000-2000m: Hard (0.83/sec)
+        } else if (distanceKm < 30) {
+            newDelay = 1000; // 2000-3000m: Very Hard (1/sec)
+        } else {
+            newDelay = 800; // 3000m+: Insane (1.25/sec)
+        }
+
+        if (newDelay !== this.obstacleSpawnDelay) {
+            this.obstacleSpawnDelay = newDelay;
+            this.obstacleTimer.delay = newDelay;
+
+            logger.info('Spawn rate tier changed!', {
+                distance: distanceKm * 100,
+                delay: newDelay
+            });
+        }
     }
 }
