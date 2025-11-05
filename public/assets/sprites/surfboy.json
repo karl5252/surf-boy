@@ -4,13 +4,13 @@
 			"image": "surfboy.png",
 			"format": "RGBA8888",
 			"size": {
-              "w": 127,
-              "h": 1348
+              "w": 1679,
+              "h": 127
 			},
 			"scale": 1,
 			"frames": [
 				{
-                  "filename": "Sub_move2.png",
+                  "filename": "WindSurfer0.png",
                   "rotated": false,
                   "trimmed": true,
                   "sourceSize": {
@@ -18,58 +18,226 @@
                     "h": 80
                   },
                   "spriteSourceSize": {
-                    "x": 0,
-                    "y": 53,
-                    "w": 64,
-                    "h": 27
+                    "x": 6,
+                    "y": 0,
+                    "w": 58,
+                    "h": 80
                   },
                   "frame": {
                     "x": 6,
                     "y": 6,
-                    "w": 64,
-                    "h": 27
+                    "w": 58,
+                    "h": 80
                   }
                 },
               {
-                "filename": "Wave3.png",
+                "filename": "cloud0.png",
+                "rotated": false,
+                "trimmed": true,
+                "sourceSize": {
+                  "w": 60,
+                  "h": 60
+                },
+                "spriteSourceSize": {
+                  "x": 1,
+                  "y": 18,
+                  "w": 54,
+                  "h": 24
+                },
+                "frame": {
+                  "x": 6,
+                  "y": 96,
+                  "w": 54,
+                  "h": 24
+                }
+              },
+              {
+                "filename": "FlipFlop4.png",
+                "rotated": false,
+                "trimmed": true,
+                "sourceSize": {
+                  "w": 64,
+                  "h": 80
+                },
+                "spriteSourceSize": {
+                  "x": 19,
+                  "y": 29,
+                  "w": 30,
+                  "h": 24
+                },
+                "frame": {
+                  "x": 70,
+                  "y": 96,
+                  "w": 30,
+                  "h": 24
+                }
+              },
+              {
+                "filename": "WindSurfer1.png",
 					"rotated": false,
-					"trimmed": false,
+                "trimmed": true,
 					"sourceSize": {
-                      "w": 39,
-                      "h": 12
+                      "w": 64,
+                      "h": 80
 					},
 					"spriteSourceSize": {
-						"x": 0,
+                      "x": 6,
 						"y": 0,
-                      "w": 39,
-                      "h": 12
+                      "w": 58,
+                      "h": 80
 					},
 					"frame": {
-                      "x": 80,
+                      "x": 74,
                       "y": 6,
-                      "w": 39,
-                      "h": 12
+                      "w": 58,
+                      "h": 80
 					}
 				},
 				{
-                  "filename": "Wave4.png",
+                  "filename": "FlipFlop0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 13,
+                      "y": 32,
+                      "w": 30,
+                      "h": 23
+					},
+					"frame": {
+                      "x": 110,
+                      "y": 96,
+                      "w": 30,
+                      "h": 23
+					}
+				},
+				{
+                  "filename": "SurfBoy_jump0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 7,
+                      "y": 0,
+                      "w": 54,
+                      "h": 80
+					},
+					"frame": {
+                      "x": 142,
+                      "y": 6,
+                      "w": 54,
+                      "h": 80
+					}
+				},
+				{
+                  "filename": "Wave2.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
-                      "w": 39,
-                      "h": 8
+                      "w": 43,
+                      "h": 21
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
-                      "w": 39,
-                      "h": 8
+                      "w": 43,
+                      "h": 21
 					},
 					"frame": {
-                      "x": 80,
-                      "y": 28,
-                      "w": 39,
-                      "h": 8
+                      "x": 150,
+                      "y": 96,
+                      "w": 43,
+                      "h": 21
+					}
+				},
+				{
+                  "filename": "FlipFlop1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 13,
+                      "y": 32,
+                      "w": 32,
+                      "h": 21
+					},
+					"frame": {
+                      "x": 203,
+                      "y": 96,
+                      "w": 32,
+                      "h": 21
+					}
+				},
+				{
+                  "filename": "SurfBoy_jump1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 7,
+						"y": 0,
+                      "w": 54,
+                      "h": 80
+					},
+					"frame": {
+                      "x": 206,
+                      "y": 6,
+                      "w": 54,
+                      "h": 80
+					}
+				},
+				{
+                  "filename": "Sub_move1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 15,
+                      "y": 59,
+                      "w": 37,
+                      "h": 20
+					},
+					"frame": {
+                      "x": 245,
+                      "y": 96,
+                      "w": 37,
+                      "h": 20
+                    }
+                },
+              {
+                "filename": "WindSurfer2.png",
+                "rotated": false,
+                "trimmed": true,
+                "sourceSize": {
+                  "w": 64,
+                  "h": 80
+                },
+                "spriteSourceSize": {
+                  "x": 6,
+                  "y": 1,
+                  "w": 56,
+                  "h": 79
+                },
+                "frame": {
+                  "x": 270,
+                  "y": 6,
+                  "w": 56,
+                  "h": 79
 					}
 				},
 				{
@@ -87,30 +255,849 @@
                       "h": 26
 					},
 					"frame": {
-                      "x": 6,
-                      "y": 43,
+                      "x": 292,
+                      "y": 95,
                       "w": 63,
                       "h": 26
 					}
 				},
 				{
-                  "filename": "Buoy0.png",
+                  "filename": "WindSurfer3.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 6,
+                      "y": 1,
+                      "w": 56,
+                      "h": 79
+                    },
+                  "frame": {
+                    "x": 336,
+                    "y": 6,
+                    "w": 56,
+                    "h": 79
+                  }
+                },
+              {
+                "filename": "cloud2.png",
+                "rotated": false,
+                "trimmed": true,
+                "sourceSize": {
+                  "w": 64,
+                  "h": 80
+                },
+                "spriteSourceSize": {
+                  "x": 1,
+                  "y": 33,
+						"w": 59,
+                  "h": 19
+					},
+					"frame": {
+                      "x": 365,
+                      "y": 95,
+						"w": 59,
+                      "h": 19
+					}
+				},
+				{
+                  "filename": "WindSurfer4.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 6,
+                      "y": 1,
+                      "w": 56,
+                      "h": 79
+					},
+					"frame": {
+                      "x": 402,
+                      "y": 6,
+                      "w": 56,
+                      "h": 79
+					}
+				},
+				{
+                  "filename": "Heart_empty.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 23,
+                      "y": 29,
+                      "w": 18,
+                      "h": 17
+					},
+					"frame": {
+                      "x": 434,
+                      "y": 95,
+                      "w": 18,
+                      "h": 17
+					}
+				},
+				{
+                  "filename": "Heart_full.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+                    },
+                  "spriteSourceSize": {
+                    "x": 23,
+                    "y": 29,
+                    "w": 18,
+                    "h": 17
+                  },
+                  "frame": {
+                    "x": 462,
+                    "y": 95,
+                    "w": 18,
+                    "h": 17
+                  }
+                },
+              {
+                "filename": "SurfBoy_move1.png",
+                "rotated": false,
+                "trimmed": true,
+                "sourceSize": {
+                  "w": 64,
+                  "h": 80
+                },
+                "spriteSourceSize": {
+                  "x": 5,
+                  "y": 0,
+                  "w": 55,
+                  "h": 76
+                },
+                "frame": {
+                  "x": 468,
+                  "y": 6,
+                  "w": 55,
+                  "h": 76
+                }
+              },
+              {
+                "filename": "cloud3.png",
+                "rotated": false,
+                "trimmed": true,
+                "sourceSize": {
+                  "w": 64,
+                  "h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+                      "y": 28,
+                      "w": 63,
+                      "h": 29
+					},
+					"frame": {
+                      "x": 490,
+                      "y": 92,
+                      "w": 63,
+                      "h": 29
+					}
+				},
+				{
+                  "filename": "SurfBoy_trip0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 7,
+						"y": 0,
+                      "w": 54,
+                      "h": 73
+					},
+					"frame": {
+                      "x": 533,
+                      "y": 6,
+                      "w": 54,
+                      "h": 73
+					}
+				},
+				{
+                  "filename": "FlipFlop3.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 20,
+                      "y": 24,
+                      "w": 23,
+                      "h": 32
+					},
+					"frame": {
+                      "x": 563,
+                      "y": 89,
+                      "w": 23,
+                      "h": 32
+					}
+				},
+				{
+                  "filename": "Seaweed0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 5,
+                      "y": 29,
+                      "w": 57,
+                      "h": 31
+					},
+					"frame": {
+                      "x": 596,
+                      "y": 89,
+                      "w": 57,
+                      "h": 31
+					}
+				},
+				{
+                  "filename": "SurfBoy_trip1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 7,
+                      "y": 7,
+                      "w": 54,
+                      "h": 73
+					},
+					"frame": {
+                      "x": 597,
+                      "y": 6,
+                      "w": 54,
+                      "h": 73
+					}
+				},
+				{
+                  "filename": "SurfBoy_celebration1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 2,
+                      "y": 1,
+                      "w": 62,
+                      "h": 71
+					},
+					"frame": {
+                      "x": 661,
+                      "y": 6,
+                      "w": 62,
+                      "h": 71
+					}
+				},
+				{
+                  "filename": "cloud1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 60,
+                      "h": 60
+					},
+					"spriteSourceSize": {
+                      "x": 3,
+                      "y": 15,
+                      "w": 52,
+                      "h": 30
+					},
+					"frame": {
+                      "x": 663,
+                      "y": 87,
+                      "w": 52,
+                      "h": 30
+					}
+				},
+				{
+                  "filename": "Seaweed1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 4,
+                      "y": 29,
+                      "w": 56,
+                      "h": 29
+					},
+					"frame": {
+                      "x": 725,
+                      "y": 87,
+                      "w": 56,
+                      "h": 29
+					}
+				},
+				{
+                  "filename": "SurfBoy_fall0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+                      "w": 62,
+                      "h": 71
+					},
+					"frame": {
+                      "x": 733,
+                      "y": 6,
+                      "w": 62,
+                      "h": 71
+					}
+				},
+				{
+                  "filename": "FlipFlop2.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 14,
+                      "y": 29,
+                      "w": 30,
+                      "h": 29
+					},
+					"frame": {
+                      "x": 791,
+                      "y": 87,
+                      "w": 30,
+                      "h": 29
+					}
+				},
+				{
+                  "filename": "SurfBoy_fall1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+                      "w": 62,
+                      "h": 71
+					},
+					"frame": {
+                      "x": 805,
+                      "y": 6,
+                      "w": 62,
+                      "h": 71
+					}
+				},
+				{
+                  "filename": "FlipFlop5.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 16,
+                      "y": 26,
+                      "w": 30,
+                      "h": 29
+					},
+					"frame": {
+                      "x": 831,
+                      "y": 87,
+                      "w": 30,
+                      "h": 29
+					}
+				},
+				{
+                  "filename": "Sub_move2.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+                      "y": 53,
+                      "w": 64,
+                      "h": 27
+					},
+					"frame": {
+                      "x": 871,
+                      "y": 87,
+                      "w": 64,
+                      "h": 27
+					}
+				},
+				{
+                  "filename": "SurfBoy_move0.png",
+                  "rotated": false,
+                  "trimmed": true,
+                  "sourceSize": {
+                    "w": 64,
+                    "h": 80
+                  },
+                  "spriteSourceSize": {
+                    "x": 5,
+                    "y": 0,
+                    "w": 55,
+                    "h": 70
+                  },
+                  "frame": {
+                    "x": 877,
+                    "y": 6,
+                    "w": 55,
+                    "h": 70
+                  }
+                },
+              {
+                "filename": "SurfBoy_celebration0.png",
+					"rotated": false,
+                "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+                    },
+                "spriteSourceSize": {
+                  "x": 2,
+                  "y": 3,
+                  "w": 56,
+                  "h": 69
+                },
+                "frame": {
+                  "x": 942,
+                  "y": 6,
+                  "w": 56,
+                  "h": 69
+                }
+              },
+              {
+                "filename": "Sub_sink1.png",
+                "rotated": false,
+                "trimmed": true,
+                "sourceSize": {
+                  "w": 64,
+                  "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 13,
+                      "y": 45,
+                      "w": 42,
+                      "h": 35
+					},
+					"frame": {
+                      "x": 945,
+                      "y": 85,
+                      "w": 42,
+                      "h": 35
+					}
+				},
+				{
+                  "filename": "Wave3.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
-                      "w": 42,
+                      "w": 39,
+                      "h": 12
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+                      "w": 39,
+                      "h": 12
+					},
+					"frame": {
+                      "x": 997,
+                      "y": 85,
+                      "w": 39,
+                      "h": 12
+					}
+				},
+				{
+                  "filename": "SurfBoy_shoot0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 6,
+						"y": 0,
+                      "w": 58,
+                      "h": 65
+					},
+					"frame": {
+                      "x": 1008,
+                      "y": 6,
+                      "w": 58,
+                      "h": 65
+					}
+				},
+				{
+                  "filename": "SeagullFloat0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+                      "y": 41,
+                      "w": 59,
+                      "h": 39
+					},
+					"frame": {
+                      "x": 1046,
+                      "y": 81,
+                      "w": 59,
+                      "h": 39
+					}
+				},
+				{
+                  "filename": "Wave4.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+                      "w": 39,
+                      "h": 8
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+                      "w": 39,
+                      "h": 8
+					},
+					"frame": {
+                      "x": 997,
+                      "y": 107,
+                      "w": 39,
+                      "h": 8
+					}
+				},
+				{
+                  "filename": "SurfBoy_getup0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 4,
+                      "y": 5,
+                      "w": 55,
+                      "h": 65
+					},
+					"frame": {
+                      "x": 1076,
+                      "y": 6,
+                      "w": 55,
+                      "h": 65
+					}
+				},
+				{
+                  "filename": "SeagullFloat2.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 1,
+                      "y": 41,
+                      "w": 55,
+                      "h": 39
+					},
+					"frame": {
+                      "x": 1115,
+                      "y": 81,
+                      "w": 55,
+                      "h": 39
+					}
+				},
+				{
+                  "filename": "SeagullFly0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+                      "w": 63,
+                      "h": 53
+					},
+					"frame": {
+                      "x": 1141,
+                      "y": 6,
+                      "w": 63,
+                      "h": 53
+					}
+				},
+				{
+                  "filename": "SurfBoy_loose0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 2,
+                      "y": 18,
+                      "w": 56,
+                      "h": 51
+					},
+					"frame": {
+                      "x": 1180,
+                      "y": 69,
+                      "w": 56,
+                      "h": 51
+					}
+				},
+				{
+                  "filename": "SeagullFly2.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+                      "w": 63,
+                      "h": 53
+					},
+					"frame": {
+                      "x": 1214,
+                      "y": 6,
+                      "w": 63,
+                      "h": 53
+					}
+				},
+				{
+                  "filename": "SeagullFly1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+                      "y": 25,
+                      "w": 63,
+                      "h": 50
+					},
+					"frame": {
+                      "x": 1246,
+                      "y": 69,
+                      "w": 63,
+                      "h": 50
+					}
+				},
+				{
+                  "filename": "Buoy0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 9,
+                      "y": 24,
+                      "w": 46,
+                      "h": 50
+					},
+					"frame": {
+                      "x": 1287,
+                      "y": 6,
+                      "w": 46,
+                      "h": 50
+					}
+				},
+				{
+                  "filename": "Ball0.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+						"x": 0,
+                      "y": 18,
+                      "w": 64,
+                      "h": 49
+					},
+					"frame": {
+                      "x": 1319,
+                      "y": 66,
+                      "w": 64,
+                      "h": 49
+					}
+				},
+				{
+                  "filename": "SurfBoy_loose1.png",
+                  "rotated": false,
+                  "trimmed": true,
+                  "sourceSize": {
+                    "w": 64,
+                    "h": 80
+                  },
+                  "spriteSourceSize": {
+                    "x": 1,
+                    "y": 23,
+                    "w": 60,
+                    "h": 49
+                  },
+                  "frame": {
+                    "x": 1343,
+                    "y": 6,
+                    "w": 60,
+                    "h": 49
+                  }
+                },
+              {
+                "filename": "Wave0.png",
+                "rotated": false,
+                "trimmed": false,
+                "sourceSize": {
+                  "w": 43,
+                  "h": 49
+                },
+                "spriteSourceSize": {
+                  "x": 0,
+                  "y": 0,
+                  "w": 43,
+                  "h": 49
+                },
+                "frame": {
+                  "x": 1393,
+                  "y": 65,
+                  "w": 43,
+                  "h": 49
+                }
+              },
+              {
+                "filename": "Buoy1.png",
+					"rotated": false,
+                "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 12,
+                      "y": 23,
+                      "w": 38,
+                      "h": 49
+					},
+					"frame": {
+                      "x": 1413,
+                      "y": 6,
+                      "w": 38,
+                      "h": 49
+					}
+				},
+				{
+                  "filename": "Ball1.png",
+					"rotated": false,
+                  "trimmed": true,
+					"sourceSize": {
+                      "w": 64,
+                      "h": 80
+					},
+					"spriteSourceSize": {
+                      "x": 8,
+                      "y": 18,
+                      "w": 48,
+                      "h": 48
+                    },
+                  "frame": {
+                    "x": 1446,
+                    "y": 65,
+                    "w": 48,
+                    "h": 48
+                  }
+                },
+              {
+                "filename": "SurfBoy_paddling1.png",
+                "rotated": false,
+                "trimmed": true,
+                "sourceSize": {
+                  "w": 64,
+                  "h": 80
+                },
+                "spriteSourceSize": {
+                  "x": 0,
+                  "y": 30,
+                  "w": 60,
+                  "h": 47
+					},
+					"frame": {
+                      "x": 1461,
+                      "y": 6,
+                      "w": 60,
+                      "h": 47
+					}
+				},
+				{
+                  "filename": "Shark0.png",
+					"rotated": false,
+					"trimmed": false,
+					"sourceSize": {
+                      "w": 46,
                       "h": 46
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
-                      "w": 42,
+                      "w": 46,
                       "h": 46
 					},
 					"frame": {
-                      "x": 79,
-                      "y": 46,
-                      "w": 42,
+                      "x": 1504,
+                      "y": 63,
+                      "w": 46,
                       "h": 46
 					}
 				},
@@ -129,203 +1116,14 @@
                       "h": 45
 					},
 					"frame": {
-                      "x": 6,
-                      "y": 79,
+                      "x": 1531,
+                      "y": 6,
                       "w": 60,
                       "h": 45
 					}
 				},
 				{
-                  "filename": "Ball1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 44,
-                      "h": 44
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 44,
-                      "h": 44
-					},
-					"frame": {
-                      "x": 76,
-                      "y": 102,
-                      "w": 44,
-                      "h": 44
-					}
-				},
-				{
-                  "filename": "Ball0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 60,
-                      "h": 41
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 60,
-                      "h": 41
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 134,
-						"w": 60,
-                      "h": 41
-					}
-				},
-				{
-                  "filename": "Wave0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 43,
-                      "h": 49
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 43,
-                      "h": 49
-					},
-					"frame": {
-                      "x": 76,
-                      "y": 156,
-                      "w": 43,
-                      "h": 49
-					}
-				},
-				{
-                  "filename": "SurfBoy_celebration1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 59,
-                      "h": 67
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 59,
-                      "h": 67
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 185,
-						"w": 59,
-                      "h": 67
-					}
-				},
-				{
-                  "filename": "Shark0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 46,
-                      "h": 46
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 46,
-                      "h": 46
-					},
-					"frame": {
-                      "x": 75,
-                      "y": 215,
-                      "w": 46,
-                      "h": 46
-					}
-				},
-				{
-					"filename": "SeagullFly0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 59,
-						"h": 48
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 59,
-						"h": 48
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 262,
-						"w": 59,
-						"h": 48
-					}
-				},
-				{
-                  "filename": "Wave1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 43,
-                      "h": 41
-                    },
-                  "spriteSourceSize": {
-                    "x": 0,
-                    "y": 0,
-                    "w": 43,
-                    "h": 41
-                  },
-                  "frame": {
-                    "x": 75,
-                    "y": 271,
-                    "w": 43,
-                    "h": 41
-                  }
-                },
-              {
-                "filename": "SeagullFly2.png",
-                "rotated": false,
-                "trimmed": false,
-                "sourceSize": {
-                  "w": 59,
-                  "h": 48
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 59,
-                      "h": 48
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 320,
-                      "w": 59,
-                      "h": 48
-					}
-				},
-				{
-                  "filename": "Wave2.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 43,
-                      "h": 21
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 43,
-                      "h": 21
-					},
-					"frame": {
-                      "x": 75,
-                      "y": 322,
-						"w": 43,
-                      "h": 21
-					}
-				},
-				{
-                  "filename": "Sub_sink1.png",
+                  "filename": "SurfBoy_paddling0.png",
 					"rotated": false,
                   "trimmed": true,
 					"sourceSize": {
@@ -333,37 +1131,16 @@
                       "h": 80
 					},
 					"spriteSourceSize": {
-                      "x": 13,
-                      "y": 45,
-                      "w": 42,
-                      "h": 35
-					},
-					"frame": {
-                      "x": 75,
-                      "y": 353,
-                      "w": 42,
-                      "h": 35
-					}
-				},
-				{
-                  "filename": "SeagullFly1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 59,
-                      "h": 45
-					},
-					"spriteSourceSize": {
 						"x": 0,
-						"y": 0,
-						"w": 59,
-                      "h": 45
+                      "y": 30,
+                      "w": 60,
+                      "h": 44
 					},
 					"frame": {
-                      "x": 6,
-                      "y": 378,
-						"w": 59,
-                      "h": 45
+                      "x": 1560,
+                      "y": 61,
+                      "w": 60,
+                      "h": 44
 					}
 				},
 				{
@@ -381,14 +1158,14 @@
                       "h": 5
 					},
 					"frame": {
-                      "x": 75,
-                      "y": 398,
+                      "x": 1560,
+                      "y": 115,
                       "w": 39,
                       "h": 5
 					}
 				},
 				{
-                  "filename": "Sub_move1.png",
+                  "filename": "SeagullFloat1.png",
 					"rotated": false,
                   "trimmed": true,
 					"sourceSize": {
@@ -396,688 +1173,37 @@
                       "h": 80
 					},
 					"spriteSourceSize": {
-                      "x": 15,
-                      "y": 59,
-                      "w": 37,
-                      "h": 20
+						"x": 0,
+                      "y": 39,
+                      "w": 59,
+                      "h": 41
 					},
 					"frame": {
-                      "x": 75,
-                      "y": 413,
-                      "w": 37,
-                      "h": 20
+                      "x": 1601,
+                      "y": 6,
+                      "w": 59,
+                      "h": 41
 					}
 				},
 				{
-                  "filename": "SurfBoy_paddling1.png",
+                  "filename": "Wave1.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
-                      "w": 58,
-                      "h": 42
+                      "w": 43,
+                      "h": 41
 					},
 					"spriteSourceSize": {
 						"x": 0,
 						"y": 0,
-                      "w": 58,
-                      "h": 42
+                      "w": 43,
+                      "h": 41
 					},
 					"frame": {
-                      "x": 6,
-                      "y": 433,
-                      "w": 58,
-                      "h": 42
-					}
-				},
-				{
-                  "filename": "FlipFlop4.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 26,
-                      "h": 16
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 26,
-                      "h": 16
-					},
-					"frame": {
-                      "x": 74,
-                      "y": 443,
-                      "w": 26,
-                      "h": 16
-					}
-				},
-				{
-                  "filename": "FlipFlop3.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 26,
-                      "h": 15
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 26,
-                      "h": 15
-					},
-					"frame": {
-                      "x": 74,
-                      "y": 469,
-                      "w": 26,
-                      "h": 15
-					}
-				},
-				{
-                  "filename": "SurfBoy_paddling0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 58,
-                      "h": 39
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 58,
-                      "h": 39
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 485,
-                      "w": 58,
-                      "h": 39
-					}
-				},
-				{
-                  "filename": "FlipFlop0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 23,
-                      "h": 24
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 23,
-                      "h": 24
-					},
-					"frame": {
-                      "x": 74,
-                      "y": 494,
-                      "w": 23,
-                      "h": 24
-					}
-				},
-				{
-                  "filename": "FlipFlop5.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 23,
-                      "h": 24
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 23,
-                      "h": 24
-					},
-					"frame": {
-                      "x": 74,
-                      "y": 528,
-                      "w": 23,
-                      "h": 24
-					}
-				},
-				{
-					"filename": "SurfBoy_loose1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 56,
-						"h": 44
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 56,
-						"h": 44
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 534,
-						"w": 56,
-						"h": 44
-					}
-				},
-				{
-                  "filename": "FlipFlop2.png",
-                  "rotated": false,
-                  "trimmed": false,
-                  "sourceSize": {
-                    "w": 23,
-                    "h": 19
-                  },
-                  "spriteSourceSize": {
-                    "x": 0,
-                    "y": 0,
-                    "w": 23,
-                    "h": 19
-                  },
-                  "frame": {
-                    "x": 72,
-                    "y": 562,
-                    "w": 23,
-                    "h": 19
-                  }
-                },
-              {
-                "filename": "SeagullFloat0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 56,
-                      "h": 35
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 56,
-                      "h": 35
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 588,
-                      "w": 56,
-                      "h": 35
-					}
-				},
-				{
-                  "filename": "FlipFlop1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 18,
-                      "h": 23
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 18,
-                      "h": 23
-					},
-					"frame": {
-                      "x": 72,
-                      "y": 591,
-                      "w": 18,
-                      "h": 23
-					}
-				},
-				{
-                  "filename": "WindSurfer_move0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 55,
-                      "h": 78
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 55,
-                      "h": 78
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 633,
-                      "w": 55,
-                      "h": 78
-					}
-				},
-				{
-                  "filename": "SurfBoy_jump0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 50,
-                      "h": 72
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 50,
-                      "h": 72
-					},
-					"frame": {
-                      "x": 71,
-                      "y": 633,
-                      "w": 50,
-                      "h": 72
-					}
-				},
-				{
-                  "filename": "SurfBoy_jump1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 50,
-                      "h": 71
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 50,
-                      "h": 71
-					},
-					"frame": {
-                      "x": 71,
-                      "y": 715,
-                      "w": 50,
-                      "h": 71
-					}
-				},
-				{
-                  "filename": "WindSurfer_move1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 55,
-                      "h": 77
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 55,
-                      "h": 77
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 721,
-                      "w": 55,
-                      "h": 77
-					}
-				},
-				{
-                  "filename": "SurfBoy_trip1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 50,
-                      "h": 69
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 50,
-                      "h": 69
-					},
-					"frame": {
-                      "x": 71,
-                      "y": 796,
-                      "w": 50,
-                      "h": 69
-					}
-				},
-				{
-                  "filename": "SurfBoy_fall0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 55,
-                      "h": 66
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 55,
-                      "h": 66
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 808,
-                      "w": 55,
-                      "h": 66
-					}
-				},
-				{
-                  "filename": "SurfBoy_trip0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 50,
-                      "h": 68
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 50,
-                      "h": 68
-					},
-					"frame": {
-                      "x": 71,
-                      "y": 875,
-                      "w": 50,
-                      "h": 68
-					}
-				},
-				{
-					"filename": "SurfBoy_shoot0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 55,
-						"h": 63
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 55,
-						"h": 63
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 884,
-						"w": 55,
-						"h": 63
-					}
-				},
-				{
-                  "filename": "SurfBoy_fall1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 50,
-                      "h": 66
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 50,
-                      "h": 66
-					},
-					"frame": {
-                      "x": 71,
-                      "y": 953,
-                      "w": 50,
-                      "h": 66
-					}
-				},
-				{
-                  "filename": "cloud0.png",
-					"rotated": false,
-                  "trimmed": true,
-					"sourceSize": {
-                      "w": 60,
-                      "h": 60
-					},
-					"spriteSourceSize": {
-                      "x": 1,
-                      "y": 18,
-                      "w": 54,
-                      "h": 24
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 957,
-                      "w": 54,
-                      "h": 24
-					}
-				},
-				{
-					"filename": "Seaweed0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 53,
-						"h": 26
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 53,
-						"h": 26
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 991,
-						"w": 53,
-						"h": 26
-					}
-				},
-				{
-                  "filename": "WindSurfer_attack0.png",
-                  "rotated": false,
-                  "trimmed": false,
-                  "sourceSize": {
-                    "w": 52,
-                    "h": 75
-                  },
-                  "spriteSourceSize": {
-                    "x": 0,
-                    "y": 0,
-                    "w": 52,
-                    "h": 75
-                  },
-                  "frame": {
-                    "x": 6,
-                    "y": 1027,
-                    "w": 52,
-                    "h": 75
-                  }
-                },
-              {
-                "filename": "WindSurfer_attack2.png",
-                "rotated": false,
-                "trimmed": false,
-                "sourceSize": {
-                  "w": 52,
-                  "h": 75
-                },
-                "spriteSourceSize": {
-                  "x": 0,
-                  "y": 0,
-                  "w": 52,
-                  "h": 75
-                },
-                "frame": {
-                  "x": 6,
-                  "y": 1027,
-                  "w": 52,
-                  "h": 75
-                }
-              },
-              {
-                "filename": "WindSurfer_attack1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 52,
-                      "h": 75
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 52,
-                      "h": 75
-					},
-					"frame": {
-                      "x": 68,
-                      "y": 1029,
-                      "w": 52,
-                      "h": 75
-					}
-				},
-				{
-                  "filename": "SurfBoy_loose0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 52,
-                      "h": 46
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 52,
-                      "h": 46
-                    },
-                  "frame": {
-                    "x": 6,
-                    "y": 1112,
-                    "w": 52,
-                    "h": 46
-                  }
-                },
-              {
-                "filename": "cloud1.png",
-                "rotated": false,
-                "trimmed": true,
-                "sourceSize": {
-                  "w": 60,
-                  "h": 60
-                },
-                "spriteSourceSize": {
-                  "x": 3,
-                  "y": 15,
-                  "w": 52,
-                  "h": 30
-					},
-					"frame": {
-                      "x": 68,
-                      "y": 1114,
-                      "w": 52,
-                      "h": 30
-					}
-				},
-				{
-                  "filename": "SurfBoy_move1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 51,
-                      "h": 66
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 51,
-                      "h": 66
-					},
-					"frame": {
-                      "x": 68,
-                      "y": 1154,
-                      "w": 51,
-                      "h": 66
-					}
-				},
-				{
-                  "filename": "SurfBoy_celebration0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 51,
-                      "h": 64
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 51,
-                      "h": 64
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 1168,
-                      "w": 51,
-                      "h": 64
-					}
-				},
-				{
-                  "filename": "SurfBoy_move0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 51,
-                      "h": 64
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 51,
-                      "h": 64
-					},
-					"frame": {
-                      "x": 67,
-                      "y": 1230,
-                      "w": 51,
-                      "h": 64
-					}
-				},
-				{
-                  "filename": "SurfBoy_getup0.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 51,
-                      "h": 57
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 51,
-                      "h": 57
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 1242,
-                      "w": 51,
-                      "h": 57
-					}
-				},
-				{
-                  "filename": "SeagullFloat2.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 50,
-                      "h": 33
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 50,
-                      "h": 33
-					},
-					"frame": {
-                      "x": 6,
-                      "y": 1309,
-                      "w": 50,
-                      "h": 33
-					}
-				},
-				{
-                  "filename": "SeagullFloat1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 50,
-                      "h": 34
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 50,
-                      "h": 34
-					},
-					"frame": {
-                      "x": 67,
-                      "y": 1304,
-                      "w": 50,
-                      "h": 34
+                      "x": 1630,
+                      "y": 57,
+                      "w": 43,
+                      "h": 41
 					}
 				}
 			]
@@ -1086,6 +1212,6 @@
 	"meta": {
 		"app": "https://www.codeandweb.com/texturepacker",
 		"version": "3.0",
-      "smartupdate": "$TexturePacker:SmartUpdate:3f7960bb8028e3a24b2458cc989bb434:12d8d7688691a0d9aa73e7d779b1a155:35504f817e684569d2b2ec316c30f209$"
+      "smartupdate": "$TexturePacker:SmartUpdate:4fc89a0ecee6f31c21fee1bd798e1ab9:9cb39223dc0de4b4c3b1ec413714c4cb:35504f817e684569d2b2ec316c30f209$"
 	}
 }

@@ -69,12 +69,20 @@ export class Obstacle {
         const colliderConfig = this.config.colliders[frame] || this.config.colliders.default;
 
         if (colliderConfig) {
+            // Set size first
             this.sprite.body.setSize(
-                colliderConfig.width,
-                colliderConfig.height,
-                colliderConfig.offsetX || 0,
-                colliderConfig.offsetY || 0
+                colliderConfig.width || this.sprite.width,
+                colliderConfig.height || this.sprite.height
             );
+
+            // THEN set offset separately
+            if (colliderConfig.offsetX !== undefined || colliderConfig.offsetY !== undefined) {
+                this.sprite.body.setOffset(
+                    colliderConfig.offsetX || 0,
+                    colliderConfig.offsetY || 0
+                );
+            }
+
             this.sprite.body.enable = colliderConfig.enabled !== false;
         }
     }
@@ -95,12 +103,27 @@ export class Obstacle {
     }
 
     takeDamage(damage = 1) {
+        if (!this.sprite) {
+            return;
+        }
+
+        logger.info(`${this.type} took ${damage} damage. HP: ${this.hitpoints} -> ${this.hitpoints - damage}`);
+
         this.hitpoints -= damage;
+
+        // Cancel previous flash timer if exists
+        if (this.flashTimer) {
+            this.flashTimer.remove();
+        }
 
         // Visual feedback - flash white
         this.sprite.setTint(0xffffff);
-        this.scene.time.delayedCall(100, () => {
-            this.sprite.clearTint();
+
+        this.flashTimer = this.scene.time.delayedCall(100, () => {
+            if (this.sprite && this.sprite.active) {
+                this.sprite.clearTint();
+            }
+            this.flashTimer = null;
         });
 
         // Check if destroyed
@@ -131,6 +154,11 @@ export class Obstacle {
     }
 
     destroy() {
+        // Clean up for that bloody timer!
+        if (this.flashTimer) {
+            this.flashTimer.remove();
+            this.flashTimer = null;
+        }
         // safe delete
         if (this.sprite) {
             this.sprite.destroy();

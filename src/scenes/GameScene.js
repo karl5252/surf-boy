@@ -3,6 +3,8 @@ import {Player} from "../entities/Player.js";
 import {Obstacle} from "../entities/Obstacle.js";
 import {DEPTH} from "../game/constants/Depth.js";
 import {logger} from "../utils/Logger.js";
+import {EventNames} from "../events/EventNames.js";
+import {EventBus} from "../EventBus.js";
 
 export default class GameScene extends Phaser.Scene {
     constructor() {
@@ -15,9 +17,25 @@ export default class GameScene extends Phaser.Scene {
         this.maxBaseSpeed = 8.0;
         this.distance = 0; // Meters traveled
         this.lastSpeedIncrease = 0;
+
+        this.isPaused = false;
     }
 
     create() {
+
+        this.escKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.ESC)
+        this.escKey.on('down', () => {
+            this.handlePauseToggle()
+        })
+
+        // Q quits to menu (only when paused)
+        this.quitKey = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.Q)
+        this.quitKey.on('down', () => {
+            if (this.isPaused) {
+                this.quitToMainMenu()
+            }
+        })
+
         // add looped wave sprite above the water
         this.wave = this.add
             .tileSprite(400, 355, 800, 100, 'wave')
@@ -68,13 +86,66 @@ export default class GameScene extends Phaser.Scene {
 
     }
 
+    handlePauseToggle() {
+        this.isPaused = !this.isPaused
+
+        if (this.isPaused) {
+            this.physics.pause();
+            this.tweens.pauseAll();
+            this.time.paused = true;
+
+            // Disable player input
+            this.player.inputProvider.disableInput(999999); // Huge number = indefinite
+
+            EventBus.emit(EventNames.PAUSE_ON);
+            logger.debug('⏸ Game paused');
+        } else {
+            this.physics.resume();
+            this.tweens.resumeAll();
+            this.time.paused = false;
+
+            // Re-enable player input
+            this.player.inputProvider.inputDisabledUntil = 0;
+
+            EventBus.emit(EventNames.PAUSE_OFF);
+            logger.debug('▶ Game resumed');
+        }
+    }
+
+    quitToMainMenu() {
+
+        // CRITICAL FIX: Unpause before quitting
+        if (this.isPaused) {
+            this.isPaused = false
+            this.physics.resume()
+            this.tweens.resumeAll()
+            this.time.paused = false
+        }
+
+        // Remove keyboard listeners BEFORE transitioning
+        if (this.escKey) {
+            this.escKey.removeAllListeners()
+            this.escKey = null
+        }
+        if (this.quitKey) {
+            this.quitKey.removeAllListeners()
+            this.quitKey = null
+        }
+
+        // Stop physics (now that it's unpaused)
+        this.physics.pause()
+    }
+
+
     setupClouds() {
         this.cloudSprites = [
             {texture: 'sprites', frame: 'cloud0.png'},
-            {texture: 'sprites', frame: 'cloud1.png'}
+            {texture: 'sprites', frame: 'cloud1.png'},
+            {texture: 'sprites', frame: 'cloud2.png'},
+            {texture: 'sprites', frame: 'cloud3.png'}
         ]
 
-        const cloudCount = 10;
+        const cloudCount = 13;
         for (let i = 0; i < cloudCount; i++) {
             const cloudX = Phaser.Math.Between(0, 800);
             const cloudY = Phaser.Math.Between(50, 200);
@@ -198,6 +269,9 @@ export default class GameScene extends Phaser.Scene {
     }
 
     update(time, delta) {
+        if (this.isPaused) {
+            return;
+        }
 
         this.distance += (this.baseGameSpeed * delta / 100);  // Increase distance based on speed and time
         // Increase base speed every 100m
@@ -252,6 +326,11 @@ export default class GameScene extends Phaser.Scene {
     }
 
     resetBaseSpeed() {
+        logger.info('Resetting base speed', {
+            from: this.baseGameSpeed,
+            to: 2.0
+        });
         this.baseGameSpeed = 2.0;
+        this.lastSpeedIncrease = Math.floor(this.distance / 100); // Sync milestone!
     }
 }

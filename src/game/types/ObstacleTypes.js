@@ -8,7 +8,7 @@ export const ObstacleTypes = {
         hitpoints: 1,
         dynamicCollider: false,
         colliders: {
-            default: {width: 50, height: 30, enabled: true}
+            default: {width: 50, height: 15, offsetX: 0, offsetY: 15, enabled: true}
         }
     },
 
@@ -32,30 +32,30 @@ export const ObstacleTypes = {
         hitpoints: 8,
         dynamicCollider: false,
         colliders: {
-            default: {width: 60, height: 25, enabled: true}
+            default: {width: 60, height: 25, offsetY: 60, enabled: true}
         }
     },
 
     Buoy: {
-        frames: ['Buoy0.png'],
+        frames: ['Buoy0.png', 'Buoy1.png'],
         harmful: true,
         damage: 1,
         hitpoints: 4,
         dynamicCollider: false,
         colliders: {
-            default: {width: 40, height: 45, enabled: true}
+            default: {width: 30, height: 45, enabled: true}
         }
     },
 
     Seaweed: {
-        frames: ['Seaweed0.png'],
+        frames: ['Seaweed0.png', 'Seaweed1.png'],
         frameRate: 5,
         harmful: true,
         damage: 1,
         hitpoints: 1,
         dynamicCollider: false,
         colliders: {
-            default: {width: 30, height: 40, enabled: true}
+            default: {height: 20, enabled: true}
         }
     },
 
@@ -84,12 +84,12 @@ export const ObstacleTypes = {
     },
 
     WindSurfer: {
-        frames: ['WindSurfer_move0.png', 'WindSurfer_move1.png', 'WindSurfer_attack0.png', 'WindSurfer_attack1.png', 'WindSurfer_attack2.png'],
+        frames: ['WindSurfer0.png', 'WindSurfer1.png', 'WindSurfer2.png', 'WindSurfer3.png', 'WindSurfer4.png'],
         frameRate: 3,
         harmful: true,
         damage: 2,
         hitpoints: 6,
-        dynamicCollider: true,
+        dynamicCollider: false,
         colliders: {
             default: {width: 60, height: 40, enabled: true}
         }
