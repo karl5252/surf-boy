@@ -1,10 +1,12 @@
 // src/game/entities/FlipFlop.js
+import {DEPTH} from "../game/constants/Depth.js";
+
 export class FlipFlop {
     constructor(scene, x, y, speed) {
         this.scene = scene;
         this.speed = speed + 5;
 
-        this.sprite = scene.add.sprite(x, y, 'sprites', 'FlipFlop0.png');
+        this.sprite = scene.add.sprite(x, y, 'sprites', 'FlipFlop0.png').setDepth(DEPTH.PROJECTILES);
 
         scene.physics.add.existing(this.sprite);
 

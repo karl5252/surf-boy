@@ -1,4 +1,5 @@
 import {ObstacleTypes} from "../game/types/ObstacleTypes.js";
+import {DEPTH} from "../game/constants/Depth.js";
 
 export class Obstacle {
     constructor(scene, x, y, type, speed) {
@@ -20,8 +21,7 @@ export class Obstacle {
         this.maxHitpoints = this.config.hitpoints;
 
         // Create sprite
-        this.sprite = scene.add.sprite(x, y, 'sprites', this.config.frames[0]);
-        console.log(`Created sprite at ${x}, ${y} with frame ${this.config.frames[0]}`);
+        this.sprite = scene.add.sprite(x, y, 'sprites', this.config.frames[0]).setDepth(DEPTH.OBSTACLES);
 
         // Physics - CRITICAL!
         scene.physics.add.existing(this.sprite);

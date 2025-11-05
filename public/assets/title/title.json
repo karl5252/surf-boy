@@ -1,0 +1,230 @@
+{
+  "textures": [
+    {
+      "image": "title.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1906,
+        "h": 1835
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "SurfBoyTitle0-0.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 1,
+            "y": 1,
+            "w": 951,
+            "h": 365
+          }
+        },
+        {
+          "filename": "SurfBoyTitle0-1.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 954,
+            "y": 1,
+            "w": 951,
+            "h": 365
+          }
+        },
+        {
+          "filename": "SurfBoyTitle0-2.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 1,
+            "y": 368,
+            "w": 951,
+            "h": 365
+          }
+        },
+        {
+          "filename": "SurfBoyTitle0-3.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 954,
+            "y": 368,
+            "w": 951,
+            "h": 365
+          }
+        },
+        {
+          "filename": "SurfBoyTitle0-4.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 1,
+            "y": 735,
+            "w": 951,
+            "h": 365
+          }
+        },
+        {
+          "filename": "SurfBoyTitle0-5.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 954,
+            "y": 735,
+            "w": 951,
+            "h": 365
+          }
+        },
+        {
+          "filename": "SurfBoyTitle0-6.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 1,
+            "y": 1102,
+            "w": 951,
+            "h": 365
+          }
+        },
+        {
+          "filename": "SurfBoyTitle0-7.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 954,
+            "y": 1102,
+            "w": 951,
+            "h": 365
+          }
+        },
+        {
+          "filename": "SurfBoyTitle0-8.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 1,
+            "y": 1469,
+            "w": 951,
+            "h": 365
+          }
+        },
+        {
+          "filename": "SurfBoyTitle0-9.png",
+          "rotated": false,
+          "trimmed": false,
+          "sourceSize": {
+            "w": 951,
+            "h": 365
+          },
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 951,
+            "h": 365
+          },
+          "frame": {
+            "x": 954,
+            "y": 1469,
+            "w": 951,
+            "h": 365
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "https://www.codeandweb.com/texturepacker",
+    "version": "3.0",
+    "smartupdate": "$TexturePacker:SmartUpdate:a855df391e9c897bb596a19d179c3d36:e09cc0bddae586e3845a8f6e3062155f:1beb2413007daf191dce82d49b88727f$"
+  }
+}

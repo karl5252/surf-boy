@@ -31,6 +31,7 @@ export class Preloader extends Scene {
         //  Load the assets for the game - Replace with your own assets
         this.load.setPath('assets');
         this.load.atlas('sprites', 'sprites/surfboy.png', 'sprites/surfboy.json');
+        this.load.atlas('title', 'title/title.png', 'title/title.json');
         this.load.image('wave', 'level/wave.png');
     }
 
@@ -40,6 +41,6 @@ export class Preloader extends Scene {
 
 
         //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
-        this.scene.start('game');
+        this.scene.start('menu');
     }
 }

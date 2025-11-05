@@ -1,6 +1,7 @@
 import Phaser from 'phaser'
 import {Player} from "../entities/Player.js";
 import {Obstacle} from "../entities/Obstacle.js";
+import {DEPTH} from "../game/constants/Depth.js";
 
 export default class GameScene extends Phaser.Scene {
     constructor() {
@@ -12,7 +13,11 @@ export default class GameScene extends Phaser.Scene {
 
     create() {
         // add looped wave sprite above the water
-        this.wave = this.add.tileSprite(400, 355, 800, 100, 'wave').setOrigin(0.5, 0.5).setScrollFactor(0);
+        this.wave = this.add
+            .tileSprite(400, 355, 800, 100, 'wave')
+            .setOrigin(0.5, 0.5)
+            .setScrollFactor(0)
+            .setDepth(DEPTH.WATER_SURFACE);
         this.setupBackground();
         this.setupWater();
         this.setupClouds();
@@ -71,7 +76,7 @@ export default class GameScene extends Phaser.Scene {
             const cloudX = Phaser.Math.Between(0, 800);
             const cloudY = Phaser.Math.Between(50, 200);
             const pick = Phaser.Math.RND.pick(this.cloudSprites);
-            const cloud = this.add.container(cloudX, cloudY);
+            const cloud = this.add.container(cloudX, cloudY).setDepth(DEPTH.CLOUD);
 
 
             let img;
@@ -116,7 +121,7 @@ export default class GameScene extends Phaser.Scene {
 
     setupWater() {
         // add a deep blue rectangle at the bottom representing water
-        this.add.rectangle(400, 650, 800, 600, 0x0691bd);
+        this.add.rectangle(400, 650, 800, 600, 0x0691bd).setDepth(DEPTH.WATER);
         // add on the water tiny specks of white to represent sunlight reflecting off the water
         for (let i = 0; i < 100; i++) {
             const speckX = Phaser.Math.Between(0, 800);
@@ -128,7 +133,7 @@ export default class GameScene extends Phaser.Scene {
                 duration: Phaser.Math.Between(1000, 3000),
                 yoyo: true,
                 repeat: -1,
-                delay: Phaser.Math.Between(0, 3000)
+                delay: Phaser.Math.Between(0, 3000),
             });
         }
     }

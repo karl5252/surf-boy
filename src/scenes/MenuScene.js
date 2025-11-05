@@ -12,7 +12,7 @@ export default class MenuScene extends Phaser.Scene {
         this.cameras.main.setBackgroundColor(0x000000);
 
         // Title "SURF BOY" with retro arcade style
-        this.createTitle();
+        this.createAnimatedTitle();
 
         // "PUSH START" text
         this.createPushStart();
@@ -28,42 +28,35 @@ export default class MenuScene extends Phaser.Scene {
         this.input.keyboard.once('keydown-ENTER', () => this.startGame());
     }
 
-    createTitle() {
+    createAnimatedTitle() {
         const centerX = 400;
         const titleY = 150;
+        const initScale = 0.5;
 
-        // "SURF BOY" text with retro arcade font style
-        const title = this.add.text(centerX, titleY, 'SURF BOY', {
-            fontSize: '72px',
-            fontFamily: 'Arial Black, sans-serif',
-            color: '#a855f7', // Purple
-            stroke: '#000000',
-            strokeThickness: 8,
-            align: 'center'
-        });
-        title.setOrigin(0.5);
 
-        // Add glow effect by layering
-        const titleGlow = this.add.text(centerX, titleY, 'SURF BOY', {
-            fontSize: '72px',
-            fontFamily: 'Arial Black, sans-serif',
-            color: '#c084fc', // Lighter purple
-            stroke: '#7c3aed',
-            strokeThickness: 4,
-            align: 'center'
-        });
-        titleGlow.setOrigin(0.5);
-        titleGlow.setAlpha(0.5);
+        // Create title sprite
+        this.titleSprite = this.add.sprite(centerX, titleY, 'title', 'SurfBoyTitle0-0.png');
+        this.titleSprite.setOrigin(0.5).setScale(initScale);
 
-        // Pulsing animation
-        this.tweens.add({
-            targets: [title, titleGlow],
-            scale: 1.05,
-            duration: 1000,
-            yoyo: true,
-            repeat: -1,
-            ease: 'Sine.easeInOut'
-        });
+        // Create animation
+        if (!this.anims.exists('title_animate')) {
+            this.anims.create({
+                key: 'title_animate',
+                frames: this.anims.generateFrameNames('title', {
+                    prefix: 'SurfBoyTitle0-',
+                    start: 0,
+                    end: 9,
+                    zeroPad: 0,
+                    suffix: '.png'
+                }),
+                frameRate: 4,
+                repeat: -1
+            });
+        }
+
+        // Play animation
+        this.titleSprite.play('title_animate');
+        
     }
 
     createPushStart() {

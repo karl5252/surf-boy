@@ -1,13 +1,14 @@
 // src/game/entities/Player.js
 import {KeyboardInputProvider} from '../InputProvider.js'
 import {FlipFlop} from "./FlipFlop.js";
+import {DEPTH} from "../game/constants/Depth.js";
 
 export class Player {
     constructor(scene, x, y) {
         this.scene = scene;
 
         // Create sprite
-        this.sprite = scene.add.sprite(x, y, 'sprites', 'SurfBoy_paddling0.png');
+        this.sprite = scene.add.sprite(x, y, 'sprites', 'SurfBoy_paddling0.png').setDepth(DEPTH.PLAYER);
 
         // Player owns its input
         this.inputProvider = new KeyboardInputProvider(scene);
