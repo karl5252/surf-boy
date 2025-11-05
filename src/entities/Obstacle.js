@@ -88,9 +88,7 @@ export class Obstacle {
             player.takeDamage(this.config.damage || 1);
             this.destroy();
         } else if (this.config.powerup) {
-            // Wave - push up and speed boost
-            player.sprite.y -= 50;
-            player.speed = Math.min(player.speed + 2, player.maxSpeed);
+            player.catchWave();
             this.destroy();
         }
     }
@@ -127,5 +125,6 @@ export class Obstacle {
         this.sprite.destroy();
     }
 
+// TODO: fix obstacle speed handling when player died and obstacle was spawned immidiatelly afterwards
 
 }

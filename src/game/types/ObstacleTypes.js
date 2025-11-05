@@ -84,8 +84,8 @@ export const ObstacleTypes = {
     },
 
     WindSurfer: {
-        frames: ['WindSurfer_move1.png', 'WindSurfer_move2.png', 'WindSurfer_attack1.png', 'WindSurfer_attack2.png'],
-        frameRate: 5,
+        frames: ['WindSurfer_move0.png', 'WindSurfer_move1.png', 'WindSurfer_attack0.png', 'WindSurfer_attack1.png', 'WindSurfer_attack2.png'],
+        frameRate: 3,
         harmful: true,
         damage: 2,
         hitpoints: 6,
@@ -96,8 +96,9 @@ export const ObstacleTypes = {
     },
 
     Wave: {
-        frames: ['Wave0.png', 'Wave1.png', 'Wave2.png', 'Wave3.png', 'Wave4.png', 'Wave5.png'],
-        frameRate: 8,
+        frames: ['Wave0.png', 'Wave1.png', 'Wave2.png', 'Wave3.png', 'Wave4.png', 'Wave5.png', 'Wave5.png', 'Wave4.png',
+            'Wave3.png', 'Wave2.png', 'Wave1.png', 'Wave0.png'],
+        frameRate: 3,
         harmful: false,
         hitpoints: 3,
         powerup: true, // Tide boost!

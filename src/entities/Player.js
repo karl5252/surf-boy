@@ -26,6 +26,10 @@ export class Player {
         this.shootCooldown = 500; // ms between shots
         scene.physics.add.existing(this.sprite);
 
+        // Jumping
+        this.isJumping = false;
+        this.jumpTween = null;
+
         // Invulnerability system
         this.isInvulnerable = false;
         this.invulnerabilityTimer = null;
@@ -166,6 +170,17 @@ export class Player {
             return;
         }
 
+        if (this.isJumping) {
+            // Only allow horizontal movement during jump
+            if (intent.moveX !== 0) {
+                const speedRatio = (this.speed - this.minSpeed) / (this.maxSpeed - this.minSpeed);
+                const targetX = 200 + speedRatio * 150;
+                this.sprite.x += (targetX - this.sprite.x) * 0.05; // Slower adjustment
+            }
+            this.clampPosition(); // Still clamp X!
+            return;
+        }
+
         this.handleSpeed(intent);
         this.handleVerticalMovement(intent);
         this.handleShooting(intent);
@@ -289,10 +304,15 @@ export class Player {
     }
 
     clampPosition() {
+
         // eslint-disable-next-line no-undef
         this.sprite.x = Phaser.Math.Clamp(this.sprite.x, 50, 750);
-        // eslint-disable-next-line no-undef
-        this.sprite.y = Phaser.Math.Clamp(this.sprite.y, 380, 580);
+
+        // Don't clamp Y during jump
+        if (!this.isJumping) {
+            // eslint-disable-next-line no-undef
+            this.sprite.y = Phaser.Math.Clamp(this.sprite.y, 380, 580);
+        }
     }
 
     getSpeed() {
@@ -310,7 +330,8 @@ export class Player {
             wasInvulnerable: this.isInvulnerable
         });
 
-        this.speed = Math.max(this.speed - 2, this.minSpeed); // Bigger penalty
+        // Small speed reduction on hit
+        this.speed = Math.max(this.speed - 1, this.minSpeed);
 
         // Become invulnerable during death animation
         this.isInvulnerable = true;
@@ -326,16 +347,28 @@ export class Player {
 
         const fallRepeat = Math.floor(this.speed / 2);
 
-        // Land/fall animation
+        // Land/fall animation - still moving, slowing down
         this.sprite.play('land');
         this.sprite.anims.currentAnim.repeat = fallRepeat;
 
+        // Gradual slowdown during land/fall
+        this.scene.tweens.add({
+            targets: this,
+            speed: this.minSpeed * 0.8, // to adjust
+            duration: 1000,
+            ease: 'Quad.easeOut'
+        });
+
         this.sprite.once('animationcomplete', () => {
-            // Trip animation
+            // Trip animation - still slowing
             this.sprite.play('trip');
 
             this.sprite.once('animationcomplete', () => {
-                // Drowning animation (loose)
+                // NOW stop completely for drowning
+                this.speed = 0;
+                this.sprite.body.setVelocity(0, 0);
+
+                // Drowning animation (loose) - STOPPED
                 this.sprite.play('loose');
 
                 // After drowning, recover with invulnerability
@@ -346,15 +379,73 @@ export class Player {
         });
     }
 
-    recoverFromDamage() {
-        logger.info('Player recovering from damage');
+    catchWave() {
+        // Can't catch wave while jumping or dying
+        if (this.isJumping || this.isPlayingDeathAnimation) {
+            return;
+        }
 
-        // Stop drowning animation
-        this.sprite.stop();
+        logger.info('Caught a wave!', {currentSpeed: this.speed});
 
-        // Return to appropriate movement state
-        this.isPlayingDeathAnimation = false;
+        this.isJumping = true;
 
+        // Speed boost
+        const originalSpeed = this.speed;
+        this.speed = Math.min(this.speed + 3, this.maxSpeed); // Big boost!
+
+        // Disable collisions during jump
+        this.sprite.body.checkCollision.none = true;
+
+        // Play jump animation
+        this.sprite.play('jump');
+
+        // Arc jump movement (parabola)
+        const startY = this.sprite.y;
+        const peakY = startY - 80; // Jump height
+
+        // Up arc
+        this.jumpTween = this.scene.tweens.add({
+            targets: this.sprite,
+            y: peakY,
+            duration: 400,
+            ease: 'Quad.easeOut',
+            onComplete: () => {
+                // At peak, start falling
+                this.sprite.play('land');
+
+                // Down arc
+                this.jumpTween = this.scene.tweens.add({
+                    targets: this.sprite,
+                    y: startY,
+                    duration: 400,
+                    ease: 'Quad.easeIn',
+                    onComplete: () => {
+                        this.landFromJump(originalSpeed);
+                    }
+                });
+            }
+        });
+    }
+
+    landFromJump(originalSpeed) {
+        logger.info('Landed from jump');
+
+        this.isJumping = false;
+
+        // Re-enable collisions
+        this.sprite.body.checkCollision.none = false;
+
+        // Speed gradually returns to normal + bonus
+        const targetSpeed = Math.min(originalSpeed + 1.5, this.maxSpeed);
+
+        this.scene.tweens.add({
+            targets: this,
+            speed: targetSpeed,
+            duration: 1000,
+            ease: 'Linear'
+        });
+
+        // Return to appropriate animation
         if (this.speed < 5) {
             this.sprite.play('paddle');
             this.lastSpeedState = 'paddle';
@@ -362,6 +453,22 @@ export class Player {
             this.sprite.play('swim');
             this.lastSpeedState = 'swim';
         }
+    }
+
+    recoverFromDamage() {
+        logger.info('Player recovering from damage');
+
+        // Stop drowning animation
+        this.sprite.stop();
+
+        // Reset speed to minimum
+        this.speed = this.minSpeed;
+
+        // Return to appropriate movement state
+        this.isPlayingDeathAnimation = false;
+
+        this.sprite.play('paddle');
+        this.lastSpeedState = 'paddle';
 
         // Start invulnerability period with blinking
         this.startInvulnerabilityPeriod(2000); // 2 seconds invulnerable
