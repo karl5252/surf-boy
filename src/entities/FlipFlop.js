@@ -2,14 +2,15 @@
 export class FlipFlop {
     constructor(scene, x, y, speed) {
         this.scene = scene;
-        this.speed = speed + 5; // Projectile speed = player speed + base speed
+        this.speed = speed + 5;
 
-        // Create sprite
         this.sprite = scene.add.sprite(x, y, 'sprites', 'FlipFlop0.png');
 
-        // Enable physics
         scene.physics.add.existing(this.sprite);
-        this.sprite.body.setVelocityX(this.speed * 50); // Convert to velocity
+        this.sprite.body.setVelocityX(this.speed * 50);
+
+        // Add reference
+        this.sprite.flipflop = this;
 
         this.setupAnimation();
         this.sprite.play('flipflop_spin');

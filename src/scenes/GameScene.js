@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import {Player} from "../entities/Player.js";
+import {Obstacle} from "../entities/Obstacle.js";
 
 export default class GameScene extends Phaser.Scene {
     constructor() {
@@ -15,19 +16,47 @@ export default class GameScene extends Phaser.Scene {
         this.setupBackground();
         this.setupWater();
         this.setupClouds();
+        this.obstacles = [];
+        this.projectiles = [];
+
         this.player = new Player(this, 200, 500);
         // TODO:
-        // add obstacles
+        // refactor
         // make obstacles zap to the left depending on player speed
         // add collisions -  harmful and beneficial
         // add score
-        // add timer
+        // add distance traveled
         // add winning condition (if any hehe)
-        // add game over condition
+        // add game over condition- trip over three times
         // add restart option
         // add sound effects and background music
 
         this.cursors = this.input.keyboard.createCursorKeys();
+
+        // Setup collision
+        this.physics.add.overlap(
+            this.player.sprite,
+            this.obstacles.map(o => o.sprite),
+            this.handleObstacleCollision,
+            null,
+            this
+        );
+
+        // Spawn obstacles periodically
+        this.obstacleTimer = this.time.addEvent({
+            delay: 2000,
+            callback: this.spawnObstacle,
+            callbackScope: this,
+            loop: true
+        });
+
+        this.physics.add.overlap(
+            this.projectiles.map(p => p.sprite),
+            this.obstacles.map(o => o.sprite),
+            this.handleProjectileObstacleCollision,
+            null,
+            this
+        );
 
     }
 
@@ -37,7 +66,7 @@ export default class GameScene extends Phaser.Scene {
             {texture: 'sprites', frame: 'cloud1.png'}
         ]
 
-        const cloudCount = 5;
+        const cloudCount = 10;
         for (let i = 0; i < cloudCount; i++) {
             const cloudX = Phaser.Math.Between(0, 800);
             const cloudY = Phaser.Math.Between(50, 200);
@@ -109,6 +138,43 @@ export default class GameScene extends Phaser.Scene {
         this.cameras.main.setBackgroundColor(0x87ceeb);
     }
 
+    spawnObstacle() {
+        const types = ['SeagullFly', 'SeagullFly', 'Seaweed', 'Sub', 'Buoy', 'Shark', 'Ball'];
+        const randomType = Phaser.Utils.Array.GetRandom(types);
+        const randomY = Phaser.Math.Between(400, 580);
+
+        const obstacle = new Obstacle(
+            this,
+            850, // Spawn off right side
+            randomY,
+            randomType,
+            this.player.getSpeed()
+        );
+
+        this.obstacles.push(obstacle);
+    }
+
+    handleObstacleCollision(playerSprite, obstacleSprite) {
+        const obstacle = obstacleSprite.obstacle;
+        const player = this.player;
+
+        if (obstacle) {
+            obstacle.onCollision(player);
+        }
+    }
+
+    handleProjectileObstacleCollision(projectileSprite, obstacleSprite) {
+        const obstacle = obstacleSprite.obstacle;
+        const projectile = projectileSprite.flipflop;
+        console.log("obstacle:", obstacle);
+        console.log("projectile:", projectile);
+        if (obstacle && projectile) {
+            console.log('Projectile hit obstacle!');
+            obstacle.takeDamage(1);
+            projectile.destroy(); // Flip flop is consumed [heh]
+        }
+    }
+
     update() {
         this.player.update();
         this.wave.tilePositionX += this.player.getSpeed();
@@ -119,6 +185,12 @@ export default class GameScene extends Phaser.Scene {
                 return proj.sprite && proj.sprite.active;
             });
         }
+
+        // Update obstacles
+        this.obstacles = this.obstacles.filter(obs => {
+            obs.update();
+            return obs.sprite && obs.sprite.active;
+        });
 
     }
 

@@ -18,7 +18,7 @@ const config = {
 		default: 'arcade',
 		arcade: {
             debug: true,
-			gravity: { y: 200 },
+            gravity: {y: 0},
 		},
 	},
     scene: [
