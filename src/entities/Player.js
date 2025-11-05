@@ -2,6 +2,7 @@
 import {KeyboardInputProvider} from '../InputProvider.js'
 import {FlipFlop} from "./FlipFlop.js";
 import {DEPTH} from "../game/constants/Depth.js";
+import {logger} from "../utils/Logger.js";
 
 export class Player {
     constructor(scene, x, y) {
@@ -251,7 +252,7 @@ export class Player {
     }
 
     throwFlipFlop() {
-        console.log('Throwing flip flop!');
+        logger.info('Throwing flip flop!');
         this.sprite.play('throw_flipflop');
         this.sprite.once('animationcomplete', () => {
             this.sprite.play('swim');

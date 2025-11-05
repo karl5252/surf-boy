@@ -1,5 +1,6 @@
 import {ObstacleTypes} from "../game/types/ObstacleTypes.js";
 import {DEPTH} from "../game/constants/Depth.js";
+import {logger} from "../utils/Logger.js";
 
 export class Obstacle {
     constructor(scene, x, y, type, speed) {
@@ -111,7 +112,7 @@ export class Obstacle {
 
     onDestroyed() {
         // TODO: Play destruction animation/particles
-        console.log(`${this.type} destroyed!`);
+        logger.info(`${this.type} destroyed!`);
         this.destroy();
     }
 

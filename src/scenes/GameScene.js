@@ -2,6 +2,7 @@ import Phaser from 'phaser'
 import {Player} from "../entities/Player.js";
 import {Obstacle} from "../entities/Obstacle.js";
 import {DEPTH} from "../game/constants/Depth.js";
+import {logger} from "../utils/Logger.js";
 
 export default class GameScene extends Phaser.Scene {
     constructor() {
@@ -29,7 +30,6 @@ export default class GameScene extends Phaser.Scene {
         this.player = new Player(this, 200, 500);
         // TODO:
         // refactor
-        // make obstacles zap to the left depending on player speed
         // add collisions -  harmful and beneficial
         // add score
         // add distance traveled
@@ -173,10 +173,12 @@ export default class GameScene extends Phaser.Scene {
     handleProjectileObstacleCollision(projectileSprite, obstacleSprite) {
         const obstacle = obstacleSprite.obstacle;
         const projectile = projectileSprite.flipflop;
-        console.log("obstacle:", obstacle);
-        console.log("projectile:", projectile);
+        logger.info("Projectile hit obstacle", {
+            obstacleType: obstacle?.type,
+            obstacleHP: obstacle?.hitpoints,
+            projectileSpeed: projectile?.speed
+        });
         if (obstacle && projectile) {
-            console.log('Projectile hit obstacle!');
             obstacle.takeDamage(1);
             projectile.destroy(); // Flip flop is consumed [heh]
         }
