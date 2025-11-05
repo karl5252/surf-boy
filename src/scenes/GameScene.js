@@ -7,9 +7,14 @@ import {logger} from "../utils/Logger.js";
 export default class GameScene extends Phaser.Scene {
     constructor() {
         super('game')
-        this.maxSpeed = 10;
+        this.maxSpeed = 12;
         this.minSpeed = 0;
         this.speed = 0;
+
+        this.baseGameSpeed = 2.0; // Multiplier that increases over time think of ti as difficulty
+        this.maxBaseSpeed = 8.0;
+        this.distance = 0; // Meters traveled
+        this.lastSpeedIncrease = 0;
     }
 
     create() {
@@ -30,9 +35,7 @@ export default class GameScene extends Phaser.Scene {
         this.player = new Player(this, 200, 500);
         // TODO:
         // refactor
-        // add collisions -  harmful and beneficial
         // add score
-        // add distance traveled
         // add winning condition (if any hehe)
         // add game over condition- trip over three times
         // add restart option
@@ -166,7 +169,16 @@ export default class GameScene extends Phaser.Scene {
         const player = this.player;
 
         if (obstacle) {
-            logger.info("Player collided with obstacle")
+            logger.info("Player collided with obstacle", {
+                type: obstacle.type,
+                harmful: obstacle.config.harmful
+            });
+
+            // Only reset speed on HARMFUL collisions
+            if (obstacle.config.harmful) {
+                this.resetBaseSpeed();
+            }
+
             obstacle.onCollision(player);
         }
     }
@@ -185,23 +197,61 @@ export default class GameScene extends Phaser.Scene {
         }
     }
 
-    update() {
-        this.player.update();
-        this.wave.tilePositionX += this.player.getSpeed();
+    update(time, delta) {
 
+        this.distance += (this.baseGameSpeed * delta / 100);  // Increase distance based on speed and time
+        // Increase base speed every 100m
+        if (Math.floor(this.distance / 100) > this.lastSpeedIncrease) {
+            this.baseGameSpeed = Math.min(this.baseGameSpeed + 0.3, this.maxBaseSpeed);
+            this.lastSpeedIncrease = Math.floor(this.distance / 100);
+
+            // INCREASE PLAYER'S MAX SPEED TOO
+            this.player.increaseMaxSpeed(0.5);
+
+            logger.info('Difficulty increased!', {
+                baseSpeed: this.baseGameSpeed,
+                playerMaxSpeed: this.player.maxSpeed,
+                distance: Math.floor(this.distance)
+            });
+        }
+        this.player.update();
+        this.wave.tilePositionX += this.baseGameSpeed * 2;
+
+        // Update projectiles - SAFE FILTERING
         if (this.projectiles) {
             this.projectiles = this.projectiles.filter(proj => {
+                if (!proj.sprite || !proj.sprite.active) {
+                    return false;
+                }
                 proj.update();
                 return proj.sprite && proj.sprite.active;
             });
         }
 
-        // Update obstacles
+        // Update obstacles - SAFE FILTERING
         this.obstacles = this.obstacles.filter(obs => {
+            // Check if sprite exists and is active BEFORE updating
+            if (!obs.sprite || !obs.sprite.active || !obs.sprite.body) {
+                return false;
+            }
             obs.update();
             return obs.sprite && obs.sprite.active;
         });
 
     }
 
+    getObstacleSpeed() {
+        // Base speed + small player contribution (10%)
+        return this.baseGameSpeed + (this.player.getSpeed() * 0.1);
+    }
+
+    boostBaseSpeed(amount) {
+        this.baseGameSpeed += amount;
+        this.baseGameSpeed = Math.min(this.baseGameSpeed, this.maxBaseSpeed); // Respect cap!
+        logger.info('Base game speed boosted!', {newBaseSpeed: this.baseGameSpeed});
+    }
+
+    resetBaseSpeed() {
+        this.baseGameSpeed = 2.0;
+    }
 }

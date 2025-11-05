@@ -40,6 +40,10 @@ export class FlipFlop {
     }
 
     update() {
+        // SAFETY CHECK
+        if (!this.sprite || !this.sprite.body) {
+            return;
+        }
         // Destroy when off-screen
         if (this.sprite.x > 850) {
             this.destroy();
@@ -47,6 +51,9 @@ export class FlipFlop {
     }
 
     destroy() {
-        this.sprite.destroy();
+        if (this.sprite) {
+            this.sprite.destroy();
+            this.sprite = null;
+        }
     }
 }

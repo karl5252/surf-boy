@@ -188,6 +188,11 @@ export class Player {
         this.clampPosition();
     }
 
+    increaseMaxSpeed(amount) {
+        this.maxSpeed = Math.min(this.maxSpeed + amount, 20); // Cap at 20
+        logger.info('Player max speed increased!', {newMax: this.maxSpeed});
+    }
+
     handleSpeed(intent) {
         // Store if player is actively paddling
         this.isActivelyPaddling = intent.moveX > 0;

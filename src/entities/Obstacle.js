@@ -88,6 +88,7 @@ export class Obstacle {
             player.takeDamage(this.config.damage || 1);
             this.destroy();
         } else if (this.config.powerup) {
+            this.scene.boostBaseSpeed(0.3);
             player.catchWave();
             this.destroy();
         }
@@ -115,6 +116,14 @@ export class Obstacle {
     }
 
     update() {
+
+        // SAFETY CHECK
+        if (!this.sprite || !this.sprite.body) {
+            return;
+        }
+
+        const currentSpeed = this.scene.getObstacleSpeed();
+        this.sprite.body.setVelocityX(-currentSpeed * 50);
         // Destroy when off-screen
         if (this.sprite.x < -100) {
             this.destroy();
@@ -122,7 +131,11 @@ export class Obstacle {
     }
 
     destroy() {
-        this.sprite.destroy();
+        // safe delete
+        if (this.sprite) {
+            this.sprite.destroy();
+            this.sprite = null;
+        }
     }
 
 // TODO: fix obstacle speed handling when player died and obstacle was spawned immidiatelly afterwards
