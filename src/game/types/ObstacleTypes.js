@@ -9,6 +9,9 @@ export const ObstacleTypes = {
         dynamicCollider: false,
         colliders: {
             default: {width: 50, height: 15, offsetX: 0, offsetY: 15, enabled: true}
+        },
+        movement: {
+            type: 'straight' // Default - just moves left
         }
     },
 
@@ -21,6 +24,11 @@ export const ObstacleTypes = {
         dynamicCollider: false,
         colliders: {
             default: {width: 50, height: 30, enabled: true}
+        },
+        movement: {
+            type: 'erratic',
+            amplitude: 80,      // How much it moves up/down
+            changeInterval: 700 // How often it changes direction (ms)
         }
     },
 
@@ -56,6 +64,9 @@ export const ObstacleTypes = {
         dynamicCollider: false,
         colliders: {
             default: {height: 20, enabled: true}
+        },
+        movement: {
+            type: 'straight' // Default - just moves left
         }
     },
 
@@ -68,18 +79,26 @@ export const ObstacleTypes = {
         dynamicCollider: false,
         colliders: {
             default: {width: 55, height: 40, enabled: true}
+        },
+        movement: {
+            type: 'straight' // Default - just moves left
         }
     },
 
     Ball: {
         frames: ['Ball0.png', 'Ball1.png'],
-        frameRate: 6,
+        frameRate: 2,
         harmful: true,
         damage: 1,
         hitpoints: 2,
         dynamicCollider: false,
         colliders: {
             default: {width: 50, height: 40, enabled: true}
+        },
+        movement: {
+            type: 'bounce',
+            amplitude: 60,      // How high/low it bounces
+            frequency: 2000     // How fast (ms per cycle)
         }
     },
 
@@ -92,6 +111,11 @@ export const ObstacleTypes = {
         dynamicCollider: false,
         colliders: {
             default: {width: 60, height: 40, enabled: true}
+        },
+        movement: {
+            type: 'erratic',
+            amplitude: 60,      // How much it moves up/down
+            changeInterval: 800 // How often it changes direction (ms)
         }
     },
 
@@ -105,6 +129,9 @@ export const ObstacleTypes = {
         dynamicCollider: false,
         colliders: {
             default: {width: 40, height: 40, enabled: true}
+        },
+        movement: {
+            type: 'straight' // Default - just moves left
         }
     }
 };

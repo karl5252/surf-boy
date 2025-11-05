@@ -38,6 +38,23 @@ export class Player {
         // Animation state
         this.isPlayingDeathAnimation = false;
 
+        // Collider configs
+        this.colliderConfigs = {
+            paddle: {
+                width: 40,
+                height: 30,
+                offsetX: 10,
+                offsetY: 35
+            },
+            swim: {
+                width: 50,
+                height: 50,
+                offsetX: 5,
+                offsetY: 8
+            }
+        };
+        this.updateCollider('paddle');
+
         this.setupAnimations();
     }
 
@@ -231,10 +248,14 @@ export class Player {
                     this.sprite.play('paddle');
                     this.updatePaddleSpeed(); // Set initial speed
                     this.lastSpeedState = 'paddle';
+                    this.updateCollider('paddle');
+
                 });
             } else if (currentAnim !== 'paddle') {
                 this.sprite.play('paddle');
                 this.lastSpeedState = 'paddle';
+                this.updateCollider('paddle');
+
             }
 
             // Update paddle animation speed
@@ -251,10 +272,12 @@ export class Player {
                     this.isTransitioning = false;
                     this.sprite.play('swim');
                     this.lastSpeedState = 'swim';
+                    this.updateCollider('swim');
                 });
             } else if (currentAnim !== 'swim') {
                 this.sprite.play('swim');
                 this.lastSpeedState = 'swim';
+                this.updateCollider('swim');
             }
         }
     }
@@ -343,6 +366,8 @@ export class Player {
 
         // Disable input during death animation
         this.inputProvider.disableInput(2500);
+
+        this.updateCollider('paddle');
 
         this.playDeathAnimation();
     }
@@ -520,5 +545,20 @@ export class Player {
         this.sprite.setAlpha(1);
 
         logger.info('Invulnerability ended');
+    }
+
+    updateCollider(state) {
+        const config = this.colliderConfigs[state];
+
+        if (config && this.sprite.body) {
+            this.sprite.body.setSize(config.width, config.height);
+            this.sprite.body.setOffset(config.offsetX, config.offsetY);
+
+            logger.debug('Player collider updated', {
+                state,
+                width: config.width,
+                height: config.height
+            });
+        }
     }
 }
