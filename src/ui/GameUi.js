@@ -49,5 +49,15 @@ export class GameUI {
 
         this.uiRoot.add(this.livesContainer);
 
+        // Speed indicator
+        this.speedText = this.scene.add.text(20, 60, 'SPEED: 0', {
+            fontSize: '18px',
+            fontFamily: 'Courier New, monospace',
+            color: '#00ff00',
+            stroke: '#000000',
+            strokeThickness: 3
+        });
+        this.uiRoot.add(this.speedText);
+
     }
 }

@@ -140,6 +140,9 @@ export default class GameScene extends Phaser.Scene {
 
         // Stop physics (now that it's unpaused)
         this.physics.pause()
+        this.scene.stop('game')
+        this.scene.start('main-menu')
+        logger.info('Returned to main menu from game scene')
     }
 
 

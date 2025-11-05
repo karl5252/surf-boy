@@ -319,7 +319,7 @@ export class Player {
             this.scene,
             this.sprite.x + 30, // Spawn in front of player
             this.sprite.y,
-            this.speed
+            2
         );
 
         // Add to scene's projectiles array
