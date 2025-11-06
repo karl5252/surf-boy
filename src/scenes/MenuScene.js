@@ -4,10 +4,11 @@ import Phaser from 'phaser';
 export default class MenuScene extends Phaser.Scene {
     constructor() {
         super('menu');
-        this.topScore = this.loadTopScore();
     }
 
     create() {
+        this.topScore = this.loadTopScore();
+
         // Black background
         this.cameras.main.setBackgroundColor(0x000000);
 
@@ -29,7 +30,11 @@ export default class MenuScene extends Phaser.Scene {
         // Start game on SPACE or ENTER
         this.input.keyboard.once('keydown-SPACE', () => this.startGame());
         this.input.keyboard.once('keydown-ENTER', () => this.startGame());
+
+        this.events.on('wake', this.onSceneWake, this);
+
     }
+
 
     createAnimatedTitle() {
         const centerX = 400;
@@ -103,14 +108,14 @@ export default class MenuScene extends Phaser.Scene {
 
         // Score value (padded with zeros)
         const scoreText = this.formatScore(this.topScore);
-        const topScoreValue = this.add.text(centerX + 100, scoreY, scoreText, {
+        this.topScoreValue = this.add.text(centerX + 100, scoreY, scoreText, {
             fontSize: '20px',
             fontFamily: 'Courier New, monospace',
             color: '#fb923c', // Orange
             stroke: '#000000',
             strokeThickness: 3
         });
-        topScoreValue.setOrigin(0.5);
+        this.topScoreValue.setOrigin(0.5);
     }
 
     createCopyright() {
@@ -161,5 +166,25 @@ export default class MenuScene extends Phaser.Scene {
         });
         versionText.setOrigin(1, 0.5);
 
+    }
+
+    onSceneWake() {
+        // Reload top score from storage
+        this.topScore = this.loadTopScore();
+
+        // Update the display
+        this.updateTopScoreDisplay();
+    }
+
+    updateTopScoreDisplay() {
+        // If you stored reference to the text object
+        if (this.topScoreValue) {
+            const scoreText = this.formatScore(this.topScore);
+            this.topScoreValue.setText(scoreText);
+        }
+    }
+
+    shutdown() {
+        this.events.off('wake', this.onSceneWake, this);
     }
 }

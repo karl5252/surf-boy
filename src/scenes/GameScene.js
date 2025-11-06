@@ -343,7 +343,15 @@ export default class GameScene extends Phaser.Scene {
             return;
         }
 
+        const oldDistance = Math.floor(this.distance);
         this.distance += (this.baseGameSpeed * delta / 100);  // Increase distance based on speed and time
+        const newDistance = Math.floor(this.distance);
+
+        // Update score based on distance traveled
+        if (newDistance > oldDistance) {
+            this.score += (newDistance - oldDistance);
+        }
+
         // Increase base speed every 100m
         if (Math.floor(this.distance / 100) > this.lastSpeedIncrease) {
             this.baseGameSpeed = Math.min(this.baseGameSpeed + 0.3, this.maxBaseSpeed);
@@ -387,7 +395,6 @@ export default class GameScene extends Phaser.Scene {
         if (this.time.now % 100 < 20) {
             EventBus.emit(EventNames.DISTANCE_UPDATED, {distance: this.distance});
             EventBus.emit(EventNames.SPEED_UPDATED, {speed: this.player.getSpeed()});
-            this.score = Math.floor(this.distance);
             EventBus.emit(EventNames.SCORE_UPDATED, {score: this.score});
         }
 
