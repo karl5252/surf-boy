@@ -300,6 +300,9 @@ export class Player {
 
     handleShooting(intent) {
         if (intent.fire && this.canShoot) {
+            if (this.scene.sfx?.throw) {
+                this.scene.sfx.throw.play();
+            }
             this.throwFlipFlop();
 
             this.canShoot = false;
@@ -380,6 +383,9 @@ export class Player {
     }
 
     playDeathAnimation() {
+        if (this.scene.sfx?.loose) {
+            this.scene.sfx.loose.play();
+        }
         this.isPlayingDeathAnimation = true;
 
         // Land/fall animation - still moving, slowing down
@@ -420,6 +426,9 @@ export class Player {
         }
 
         logger.info('Caught a wave!', {currentSpeed: this.speed});
+        if (this.scene.sfx?.wavecatch) {
+            this.scene.sfx.wavecatch.play();
+        }
 
         this.isJumping = true;
 
@@ -481,9 +490,21 @@ export class Player {
 
         // Return to appropriate animation
         if (this.speed < 5) {
+            if (this.scene.sfx?.surf) {
+                this.scene.sfx.surf.stop();
+            }
+            if (this.scene.sfx?.paddle) {
+                this.scene.sfx.paddle.play();
+            }
             this.sprite.play('paddle');
             this.lastSpeedState = 'paddle';
         } else {
+            if (this.scene.sfx?.paddle) {
+                this.scene.sfx.paddle.stop();
+            }
+            if (this.scene.sfx?.surf) {
+                this.scene.sfx.surf.play();
+            }
             this.sprite.play('swim');
             this.lastSpeedState = 'swim';
         }

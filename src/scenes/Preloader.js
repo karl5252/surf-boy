@@ -33,6 +33,15 @@ export class Preloader extends Scene {
         this.load.atlas('sprites', 'sprites/surfboy.png', 'sprites/surfboy.json');
         this.load.atlas('title', 'title/title.png', 'title/title.json');
         this.load.image('wave', 'level/wave.png');
+
+        // sounds
+        this.load.audio('bgm', 'sound/music/bgm.ogg');
+        this.load.audio('hit', 'sound/sfx/hit.ogg');
+        this.load.audio('paddle', 'sound/sfx/paddle.ogg');
+        this.load.audio('surf', 'sound/sfx/surf.ogg');
+        this.load.audio('throw', 'sound/sfx/throw.ogg');
+        this.load.audio('wavecatch', 'sound/sfx/wavecatch.ogg');
+        this.load.audio('loose', 'sound/sfx/loose.ogg');
     }
 
     create() {

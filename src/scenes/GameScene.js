@@ -94,6 +94,19 @@ export default class GameScene extends Phaser.Scene {
         // ui
         this.gameUI = new GameUI(this);
 
+        // music
+        this.music = this.sound.add('bgm', {loop: true, volume: 0.5});
+        this.music.play();
+
+        this.sfx = {
+            surf: this.sound.add('surf', {volume: 0.4}),
+            wavecatch: this.sound.add('wavecatch', {volume: 0.4}),
+            hit: this.sound.add('hit', {volume: 0.4}),
+            throw: this.sound.add('throw', {volume: 0.3}),
+            paddle: this.sound.add('paddle', {volume: 0.6}),
+            loose: this.sound.add('loose', {volume: 0.6})
+        }
+
     }
 
     handlePauseToggle() {
@@ -250,6 +263,9 @@ export default class GameScene extends Phaser.Scene {
     }
 
     handleObstacleCollision(playerSprite, obstacleSprite) {
+        if (this.sfx?.hit) {
+            this.sfx.hit.play();
+        }
         const obstacle = obstacleSprite.obstacle;
         const player = this.player;
 
@@ -275,6 +291,9 @@ export default class GameScene extends Phaser.Scene {
     }
 
     handleProjectileObstacleCollision(projectileSprite, obstacleSprite) {
+        if (this.sfx?.hit) {
+            this.sfx.hit.play();
+        }
         const obstacle = obstacleSprite.obstacle;
         const projectile = projectileSprite.flipflop;
         logger.info("Projectile hit obstacle", {
@@ -313,6 +332,9 @@ export default class GameScene extends Phaser.Scene {
     }
 
     triggerGameOver() {
+        if (this.sfx?.loose) {
+            this.sfx.loose.play();
+        }
         logger.info('Game Over!', {
             finalScore: this.score,
             finalDistance: Math.floor(this.distance)
@@ -484,6 +506,13 @@ export default class GameScene extends Phaser.Scene {
         this.baseGameSpeed = 2.0;
         this.lastSpeedIncrease = 0;
         this.isPaused = false;
+
+        if (this.music) {
+            this.music.stop();
+            this.music = null;
+        }
+
+        this.sfx = null
 
         logger.info('GameScene shutdown complete');
     }
