@@ -55,8 +55,7 @@ export default class GameScene extends Phaser.Scene {
 
         this.player = new Player(this, 200, 500);
         // TODO:
-
-        // add restart option
+        // add particle effects for splashes and collisions
         // add sound effects and background music
 
         // Setup collision
@@ -89,8 +88,10 @@ export default class GameScene extends Phaser.Scene {
         // events
         EventBus.on(EventNames.PLAYER_HIT, this.handlePlayerHit, this);
         EventBus.on(EventNames.ENEMY_DESTROYED, this.handleEnemyDestroyed, this);
-        // ui
+        // particles
+        this.setupParticles();
 
+        // ui
         this.gameUI = new GameUI(this);
 
     }
@@ -212,7 +213,7 @@ export default class GameScene extends Phaser.Scene {
         for (let i = 0; i < 100; i++) {
             const speckX = Phaser.Math.Between(0, 800);
             const speckY = Phaser.Math.Between(400, 600);
-            const speck = this.add.ellipse(speckX, speckY, 2, 2, 0xffffff);
+            const speck = this.add.ellipse(speckX, speckY, 2, 2, 0xffffff).setDepth(DEPTH.LIGHT_SPECKLES);
             this.tweens.add({
                 targets: speck,
                 alpha: 0,
@@ -258,6 +259,12 @@ export default class GameScene extends Phaser.Scene {
                 harmful: obstacle.config.harmful
             });
 
+            this.createSplash(
+                obstacleSprite.x,
+                obstacleSprite.y,
+                obstacle.config.harmful ? 0xff4444 : 0x44ff44
+            );
+
             // Only reset speed on HARMFUL collisions
             if (obstacle.config.harmful) {
                 this.resetBaseSpeed();
@@ -276,6 +283,8 @@ export default class GameScene extends Phaser.Scene {
             projectileSpeed: projectile?.speed
         });
         if (obstacle && projectile) {
+            this.createSplash(obstacleSprite.x, obstacleSprite.y, 0xffff00);
+
             obstacle.takeDamage(1);
             projectile.destroy(); // Flip flop is consumed [heh]
         }
@@ -455,5 +464,58 @@ export default class GameScene extends Phaser.Scene {
             this.gameUI.destroy();
             this.gameUI = null;
         }
+
+        // Destroy player (important!)
+        if (this.player) {
+            if (this.player.sprite) {
+                this.player.sprite.destroy();
+            }
+            this.player = null;
+        }
+
+        // Clear arrays
+        this.obstacles = [];
+        this.projectiles = [];
+
+        // Reset game state to constructor defaults
+        this.lives = 3;
+        this.score = 0;
+        this.distance = 0;
+        this.baseGameSpeed = 2.0;
+        this.lastSpeedIncrease = 0;
+        this.isPaused = false;
+
+        logger.info('GameScene shutdown complete');
     }
+
+    setupParticles() {
+        const graphics = this.add.graphics();
+        graphics.fillStyle(0xffffff, 1); //0xff7f7f
+        graphics.fillCircle(4, 4, 4);
+        graphics.generateTexture('particle', 8, 8);
+        graphics.destroy();
+    }
+
+    createSplash(x, y, color = 0x00aaff) {
+        const particles = this.add.particles('particle').setDepth(DEPTH.PROJECTILES);
+        const emitter = particles.createEmitter({
+            x: x,
+            y: y,
+            speed: {min: 50, max: 150},
+            angle: {min: 240, max: 300},
+            scale: {start: 1, end: 0},
+            alpha: {start: 1, end: 0},
+            lifespan: 600,
+            gravityY: 200,
+            quantity: 8,
+            tint: color
+        });
+
+        emitter.explode(8, x, y);
+
+        this.time.delayedCall(700, () => {
+            particles.destroy();
+        });
+    }
+
 }
