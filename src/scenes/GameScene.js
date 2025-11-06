@@ -490,11 +490,30 @@ export default class GameScene extends Phaser.Scene {
 
     setupParticles() {
         const graphics = this.add.graphics();
-        graphics.fillStyle(0xffffff, 1); //0xff7f7f
-        graphics.fillCircle(4, 4, 4);
+        graphics.fillStyle(0xffffff, 1);
+
+        const cx = 4, cy = 4;
+        const spikes = 5;
+        const outerRadius = 4;
+        const innerRadius = 1.8;
+        let rot = Math.PI / 2 * 3;
+        const step = Math.PI / spikes;
+
+        graphics.beginPath();
+        graphics.moveTo(cx, cy - outerRadius);
+        for (let i = 0; i < spikes; i++) {
+            graphics.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+            rot += step;
+            graphics.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
+            rot += step;
+        }
+        graphics.closePath();
+        graphics.fillPath();
+
         graphics.generateTexture('particle', 8, 8);
         graphics.destroy();
     }
+
 
     createSplash(x, y, color = 0x00aaff) {
         const particles = this.add.particles('particle').setDepth(DEPTH.PROJECTILES);
@@ -503,11 +522,12 @@ export default class GameScene extends Phaser.Scene {
             y: y,
             speed: {min: 50, max: 150},
             angle: {min: 240, max: 300},
-            scale: {start: 1, end: 0},
+            scale: {start: 3, end: 0},
             alpha: {start: 1, end: 0},
             lifespan: 600,
             gravityY: 200,
             quantity: 8,
+            rotate: {start: 0, end: 360},
             tint: color
         });
 

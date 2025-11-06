@@ -277,14 +277,28 @@ export class GameUI {
             repeat: -1
         });
         if (data.isNewBest) {
-            const newBestText = this.scene.add.text(width / 2, height / 2 - 120,
-                '🏆 NEW BEST! 🏆', {
-                    fontSize: '36px',
-                    fontFamily: 'Courier New, monospace',
-                    color: '#ffff00',
-                    stroke: '#000000',
-                    strokeThickness: 4
-                }).setOrigin(0.5).setScrollFactor(0).setDepth(DEPTH.UI + 201);
+            const trophyFrame = 'trophy.png';
+            const textObj = this.scene.add.text(0, 0, 'NEW BEST!', {
+                fontSize: '36px',
+                fontFamily: 'Courier New, monospace',
+                color: '#ffff00',
+                stroke: '#000000',
+                strokeThickness: 4
+            }).setOrigin(0.5);
+
+            const trophyLeft = this.scene.add.sprite(0, 0, 'sprites', trophyFrame).setScale(1 / 3).setOrigin(0.5);
+            const trophyRight = this.scene.add.sprite(0, 0, 'sprites', trophyFrame).setScale(1 / 3).setOrigin(0.5);
+
+            const padding = 8;
+            const trophyWidth = trophyLeft.displayWidth;
+            const textWidth = textObj.width;
+
+            trophyLeft.x = -(textWidth / 2) - padding - trophyWidth / 2;
+            trophyRight.x = (textWidth / 2) + padding + trophyWidth / 2;
+
+            const newBestText = this.scene.add.container(width / 2, height / 2 - 120, [trophyLeft, textObj, trophyRight])
+                .setScrollFactor(0)
+                .setDepth(DEPTH.DEBUG_INFO + 201);
 
             // Pulse animation
             this.scene.tweens.add({

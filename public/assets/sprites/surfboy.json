@@ -4,7 +4,7 @@
 			"image": "surfboy.png",
 			"format": "RGBA8888",
 			"size": {
-              "w": 1679,
+              "w": 1704,
               "h": 127
 			},
 			"scale": 1,
@@ -1144,7 +1144,28 @@
 					}
 				},
 				{
-                  "filename": "Wave5.png",
+                  "filename": "trophy.png",
+                  "rotated": false,
+                  "trimmed": true,
+                  "sourceSize": {
+                    "w": 64,
+                    "h": 80
+                  },
+                  "spriteSourceSize": {
+                    "x": 10,
+                    "y": 18,
+                    "w": 44,
+                    "h": 44
+                  },
+                  "frame": {
+                    "x": 1601,
+                    "y": 6,
+                    "w": 44,
+                    "h": 44
+                  }
+                },
+              {
+                "filename": "Wave5.png",
 					"rotated": false,
 					"trimmed": false,
 					"sourceSize": {
@@ -1165,6 +1186,27 @@
 					}
 				},
 				{
+                  "filename": "Wave1.png",
+					"rotated": false,
+                  "trimmed": false,
+					"sourceSize": {
+                      "w": 43,
+                      "h": 41
+					},
+					"spriteSourceSize": {
+						"x": 0,
+                      "y": 0,
+                      "w": 43,
+                      "h": 41
+					},
+					"frame": {
+                      "x": 1655,
+                      "y": 6,
+                      "w": 43,
+                      "h": 41
+					}
+				},
+				{
                   "filename": "SeagullFloat1.png",
 					"rotated": false,
                   "trimmed": true,
@@ -1179,30 +1221,9 @@
                       "h": 41
 					},
 					"frame": {
-                      "x": 1601,
-                      "y": 6,
-                      "w": 59,
-                      "h": 41
-					}
-				},
-				{
-                  "filename": "Wave1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-                      "w": 43,
-                      "h": 41
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-                      "w": 43,
-                      "h": 41
-					},
-					"frame": {
                       "x": 1630,
-                      "y": 57,
-                      "w": 43,
+                      "y": 60,
+                      "w": 59,
                       "h": 41
 					}
 				}
@@ -1212,6 +1233,6 @@
 	"meta": {
 		"app": "https://www.codeandweb.com/texturepacker",
 		"version": "3.0",
-      "smartupdate": "$TexturePacker:SmartUpdate:4fc89a0ecee6f31c21fee1bd798e1ab9:9cb39223dc0de4b4c3b1ec413714c4cb:35504f817e684569d2b2ec316c30f209$"
+      "smartupdate": "$TexturePacker:SmartUpdate:aca36cb64b55d909d706b128321b4b6e:1cc26c1d62b4a6ecda6dd0f85130cdcf:35504f817e684569d2b2ec316c30f209$"
 	}
 }
