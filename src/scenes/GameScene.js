@@ -11,6 +11,7 @@ export default class GameScene extends Phaser.Scene {
     constructor() {
         super('game')
         this.lives = 3;
+        this.score = 0;
         this.maxSpeed = 12;
         this.minSpeed = 0;
         this.speed = 0;
@@ -313,14 +314,26 @@ export default class GameScene extends Phaser.Scene {
         this.tweens.pauseAll();
         this.time.paused = true;
         this.player.inputProvider.disableInput(999999);
+
         if (this.escKey) {
             this.escKey.removeAllListeners()
             this.escKey = null
         }
 
+        // Save score locally
+        const currentBest = parseInt(localStorage.getItem('surfboy_topscore')) || 0;
+        const isNewBest = this.score > currentBest;
+
+        if (isNewBest) {
+            localStorage.setItem('surfboy_topscore', this.score.toString());
+            logger.info('NEW BEST SCORE!', {score: this.score});
+        }
+
         EventBus.emit(EventNames.GAME_OVER, {
             score: this.score,
-            distance: Math.floor(this.distance)
+            distance: Math.floor(this.distance),
+            isNewBest: isNewBest,
+            previousBest: currentBest
         });
     }
 
@@ -374,6 +387,8 @@ export default class GameScene extends Phaser.Scene {
         if (this.time.now % 100 < 20) {
             EventBus.emit(EventNames.DISTANCE_UPDATED, {distance: this.distance});
             EventBus.emit(EventNames.SPEED_UPDATED, {speed: this.player.getSpeed()});
+            this.score = Math.floor(this.distance);
+            EventBus.emit(EventNames.SCORE_UPDATED, {score: this.score});
         }
 
     }
@@ -417,7 +432,6 @@ export default class GameScene extends Phaser.Scene {
 
         if (newDelay !== this.obstacleSpawnDelay) {
             this.obstacleSpawnDelay = newDelay;
-            this.obstacleTimer.delay = newDelay;
 
             logger.info('Spawn rate tier changed!', {
                 distance: distanceKm * 100,

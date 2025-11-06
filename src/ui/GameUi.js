@@ -85,7 +85,7 @@ export class GameUI {
         this.boundShowWaveBonus = (data) => this.showWaveBonus(data);
         this.boundShowPause = () => this.showPauseOverlay();
         this.boundHidePause = () => this.hidePauseOverlay();
-        this.boundGameOver = (data) => this.showGameOver();
+        this.boundGameOver = (data) => this.showGameOver(data);
     }
 
     registerEventListeners() {
@@ -229,7 +229,11 @@ export class GameUI {
         this.pauseOverlay = null;
     }
 
-    showGameOver() {
+    showGameOver(data) {
+        if (!data) {
+            logger.error('showGameOver called with no data');
+            return;
+        }
         const {width, height} = this.scene.scale;
 
         this.scene.add.rectangle(width / 2, height / 2, 600, 400, 0x000000, 0.9)
@@ -272,6 +276,26 @@ export class GameUI {
             yoyo: true,
             repeat: -1
         });
+        if (data.isNewBest) {
+            const newBestText = this.scene.add.text(width / 2, height / 2 - 120,
+                '🏆 NEW BEST! 🏆', {
+                    fontSize: '36px',
+                    fontFamily: 'Courier New, monospace',
+                    color: '#ffff00',
+                    stroke: '#000000',
+                    strokeThickness: 4
+                }).setOrigin(0.5).setScrollFactor(0).setDepth(DEPTH.UI + 201);
+
+            // Pulse animation
+            this.scene.tweens.add({
+                targets: newBestText,
+                scale: 1.1,
+                duration: 500,
+                yoyo: true,
+                repeat: -1
+            });
+        }
+
     }
 
     destroy() {
