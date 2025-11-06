@@ -1,10 +1,11 @@
 // src/game/entities/Player.js
-import {KeyboardInputProvider} from '../InputProvider.js'
+import {KeyboardInputProvider, TouchInputProvider} from '../InputProvider.js'
 import {FlipFlop} from "./FlipFlop.js";
 import {DEPTH} from "../game/constants/Depth.js";
 import {logger} from "../utils/Logger.js";
 import {EventBus} from "../EventBus.js";
 import {EventNames} from "../events/EventNames.js";
+import {DeviceDetection} from "../utils/DeviceDetection.js";
 
 export class Player {
     constructor(scene, x, y) {
@@ -13,8 +14,16 @@ export class Player {
         // Create sprite
         this.sprite = scene.add.sprite(x, y, 'sprites', 'SurfBoy_paddling0.png').setDepth(DEPTH.PLAYER);
 
-        // Player owns its input
-        this.inputProvider = new KeyboardInputProvider(scene);
+        // Smart input detection
+
+        this.inputProvider = null;
+        if (DeviceDetection.isMobile(scene.sys.game)) {
+            this.inputProvider = new TouchInputProvider(scene);
+            logger.info('Touch controls enabled');
+        } else {
+            this.inputProvider = new KeyboardInputProvider(scene);
+            logger.info('Keyboard controls enabled');
+        }
 
         // Speed system
         this.speed = 2;

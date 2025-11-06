@@ -6,6 +6,7 @@ import {logger} from "../utils/Logger.js";
 import {EventNames} from "../events/EventNames.js";
 import {EventBus} from "../EventBus.js";
 import {GameUI} from "../ui/GameUi.js";
+import {DeviceDetection} from "../utils/DeviceDetection.js";
 
 export default class GameScene extends Phaser.Scene {
     constructor() {
@@ -349,6 +350,13 @@ export default class GameScene extends Phaser.Scene {
         if (this.escKey) {
             this.escKey.removeAllListeners()
             this.escKey = null
+        }
+        // Mobile: tap anywhere to return to menu
+        if (DeviceDetection.isMobile(this.sys.game)) {
+            logger.info('Mobile device - tap to continue');
+            this.input.once('pointerdown', () => {
+                this.quitToMainMenu();
+            });
         }
 
         // Save score locally

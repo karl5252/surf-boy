@@ -30,6 +30,8 @@ export default class MenuScene extends Phaser.Scene {
         // Start game on SPACE or ENTER
         this.input.keyboard.once('keydown-SPACE', () => this.startGame());
         this.input.keyboard.once('keydown-ENTER', () => this.startGame());
+        // Also start game on pointer down (click/tap)
+        this.input.once('pointerdown', () => this.startGame());
 
         this.events.on('wake', this.onSceneWake, this);
 
